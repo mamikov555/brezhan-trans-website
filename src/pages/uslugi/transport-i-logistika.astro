@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTASection from '../../components/CTASection.astro';
+---
+
+<BaseLayout title="Транспорт и Логистика" description="Транспортни услуги с флот от самосвали и MAN камиони. Доставка на материали и извозване на отпадъци в Благоевград.">
+
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="container page-hero-content">
+      <span class="section-label">Услуги</span>
+      <h1 class="page-hero-title">
+        <em>Транспорт и</em> <strong>Логистика</strong>
+      </h1>
+      <div class="gold-line"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="service-detail-grid">
+        <div class="service-detail-content fade-in-left">
+          <h2>Транспортни и Логистични Услуги</h2>
+          <div class="gold-line"></div>
+          <p>
+            Разполагаме с флот от самосвали с различна товароносимост и MAN тежкотоварни автомобили за транспорт на строителни материали, земни маси и строителни отпадъци.
+          </p>
+          <p>
+            Нашите транспортни услуги включват доставка на инертни материали, извозване на строителни отпадъци, селскостопански транспорт и товарене/разтоварване на обекти.
+          </p>
+
+          <div class="service-list">
+            <div class="service-item">
+              <h4>Транспорт на Материали</h4>
+              <p>Доставка на строителни материали до вашия обект с подходящ транспорт.</p>
+            </div>
+            <div class="service-item">
+              <h4>Извозване на Отпадъци</h4>
+              <p>Премахване и извозване на строителни отпадъци и земни маси.</p>
+            </div>
+            <div class="service-item">
+              <h4>Товарене и Разтоварване</h4>
+              <p>Услуги по товарене и разтоварване с Bobcat и комбинирани багери.</p>
+            </div>
+            <div class="service-item">
+              <h4>Крановe Операции</h4>
+              <p>Камион с кран за тежки товарни операции и полагане на материали.</p>
+            </div>
+          </div>
+
+          <a href="/kontakti" class="btn btn-primary" style="margin-top: 2rem;">
+            Поискайте Оферта <span class="chevron-icon">»</span>
+          </a>
+        </div>
+
+        <div class="service-detail-sidebar fade-in-right">
+          <div class="sidebar-image">
+            <img src="/images/Services/IzvozNaMateriali-1.jpg" alt="Транспорт и логистика" loading="lazy" />
+          </div>
+          <div class="sidebar-card">
+            <h4>Нашият Флот</h4>
+            <ul>
+              <li>MAN тежкотоварни камиони</li>
+              <li>Самосвали с различен обем</li>
+              <li>Камион с кран</li>
+              <li>Bobcat 873 товарач</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative; padding: 10rem 0 5rem; overflow: hidden;
+  }
+  .page-hero-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(26,26,26,0.85),rgba(26,26,26,0.85)), url('/images/HeroSection/hero-bg.jpg') center/cover no-repeat;
+    background-color: var(--color-dark);
+  }
+  .page-hero-content { position: relative; z-index: 1; }
+  .page-hero-title { font-size: clamp(2.5rem, 5vw, 4.5rem); text-transform: uppercase; }
+  .page-hero-title em { font-style: italic; -webkit-text-stroke: 1px var(--color-white); color: transparent; }
+  .page-hero-title strong { color: var(--color-primary); }
+
+  .service-detail-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 4rem; }
+  .service-detail-content h2 { margin-bottom: 0.75rem; }
+  .service-detail-content p { color: var(--color-text-muted); line-height: 1.8; }
+
+  .service-list { margin-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem; }
+  .service-item { padding: 1.25rem; background: var(--color-dark-lighter); border-left: 3px solid var(--color-primary); }
+  .service-item h4 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--color-primary); }
+  .service-item p { font-size: 0.9rem; color: var(--color-text-muted); margin: 0; }
+
+  .sidebar-image img { width: 100%; height: 300px; object-fit: cover; margin-bottom: 2rem; }
+  .sidebar-card { background: var(--color-dark-lighter); padding: 2rem; border-top: 3px solid var(--color-primary); }
+  .sidebar-card h4 { font-size: 1.1rem; margin-bottom: 1rem; }
+  .sidebar-card ul { display: flex; flex-direction: column; gap: 0.75rem; }
+  .sidebar-card li { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--color-text); }
+  .sidebar-card li::before { content: '✓'; color: var(--color-primary); font-weight: 700; }
+
+  @media (max-width: 768px) {
+    .service-detail-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .page-hero { padding: 8rem 0 3rem; }
+  }
+</style>

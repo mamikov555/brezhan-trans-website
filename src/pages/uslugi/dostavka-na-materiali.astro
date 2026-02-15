@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTASection from '../../components/CTASection.astro';
+
+const materials = [
+  { name: 'Скална Маса от Тунел Железница', desc: 'Висококачествена скална маса, подходяща за уплътняване на пътна настилка, строителни насипи и рекултивация.' },
+  { name: 'Пясък', desc: 'Различни видове пясък за строителни нужди.' },
+  { name: 'Фракция', desc: 'Трошен камък в различни фракции за строителство.' },
+  { name: 'Баластра', desc: 'Баластра за железопътни и дренажни приложения.' },
+  { name: 'Дренажен Филц', desc: 'Дренажни материали за отводнителни системи.' },
+];
+---
+
+<BaseLayout title="Доставка на Строителни Материали" description="Доставка на скална маса, пясък, фракция, баластра и дренажен филц в Благоевград и региона на най-добри цени.">
+
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="container page-hero-content">
+      <span class="section-label">Услуги</span>
+      <h1 class="page-hero-title">
+        <em>Доставка на</em> <strong>Материали</strong>
+      </h1>
+      <div class="gold-line"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="service-detail-grid">
+        <div class="service-detail-content fade-in-left">
+          <h2>Строителни и Инертни Материали</h2>
+          <div class="gold-line"></div>
+          <p>
+            Предлагаме пълна гама от строителни и инертни материали с доставка до вашия обект. Имаме директен достъп до скална маса от строителството на Тунел Железница — висококачествен материал за пътно строителство и насипни дейности.
+          </p>
+          <p>
+            Всички материали се доставят със самосвали с различна товароносимост, а при необходимост осигуряваме и полагане с комбиниран багер или Bobcat товарач.
+          </p>
+
+          <div class="materials-list">
+            {materials.map((mat) => (
+              <div class="material-item">
+                <h4>{mat.name}</h4>
+                <p>{mat.desc}</p>
+              </div>
+            ))}
+          </div>
+
+          <a href="/kontakti" class="btn btn-primary" style="margin-top: 2rem;">
+            Поискайте Оферта <span class="chevron-icon">»</span>
+          </a>
+        </div>
+
+        <div class="service-detail-sidebar fade-in-right">
+          <div class="sidebar-image">
+            <img src="/images/Services/DostavkaFiltsFraktsia-1.jpg" alt="Доставка на строителни материали" loading="lazy" />
+          </div>
+          <div class="sidebar-card">
+            <h4>Защо Нашите Материали?</h4>
+            <ul>
+              <li>Директен достъп до Тунел Железница</li>
+              <li>Най-добри цени в региона</li>
+              <li>Доставка + полагане</li>
+              <li>Различна товароносимост</li>
+              <li>Бърза доставка</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: 10rem 0 5rem;
+    overflow: hidden;
+  }
+
+  .page-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)),
+      url('/images/HeroSection/hero-bg.jpg') center/cover no-repeat;
+    background-color: var(--color-dark);
+  }
+
+  .page-hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    text-transform: uppercase;
+  }
+
+  .page-hero-title em {
+    font-style: italic;
+    -webkit-text-stroke: 1px var(--color-white);
+    color: transparent;
+  }
+
+  .page-hero-title strong {
+    color: var(--color-primary);
+  }
+
+  .service-detail-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 4rem;
+  }
+
+  .service-detail-content h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .service-detail-content p {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  .materials-list {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .material-item {
+    padding: 1.25rem;
+    background: var(--color-dark-lighter);
+    border-left: 3px solid var(--color-primary);
+  }
+
+  .material-item h4 {
+    font-size: 1rem;
+    margin-bottom: 0.35rem;
+    color: var(--color-primary);
+  }
+
+  .material-item p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .sidebar-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    margin-bottom: 2rem;
+  }
+
+  .sidebar-card {
+    background: var(--color-dark-lighter);
+    padding: 2rem;
+    border-top: 3px solid var(--color-primary);
+  }
+
+  .sidebar-card h4 {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+
+  .sidebar-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .sidebar-card li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+  }
+
+  .sidebar-card li::before {
+    content: '✓';
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .service-detail-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .page-hero {
+      padding: 8rem 0 3rem;
+    }
+  }
+</style>

@@ -1,0 +1,244 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+
+const equipment = [
+  {
+    name: 'Верижни Багери',
+    description: 'Верижни багери за изкопни работи и земекопни дейности. Подходящи за работа в планински терен.',
+    image: '/images/equipment-excavator.jpg',
+    specs: ['Изкопи за основи', 'Планински терен', 'Земекопни дейности'],
+  },
+  {
+    name: 'Самосвали MAN',
+    description: 'MAN тежкотоварни самосвали с различна товароносимост за транспорт на строителни материали и отпадъци.',
+    image: '/images/equipment-truck.jpg',
+    specs: ['Различна товароносимост', 'Транспорт на материали', 'Извозване на отпадъци'],
+  },
+  {
+    name: 'Bobcat 873',
+    description: 'Мини челен товарач Bobcat 873 за товарене, разтоварване и работа в ограничени пространства.',
+    image: '/images/equipment-bobcat.jpg',
+    specs: ['Товарене и разтоварване', 'Компактна техника', 'Ограничени пространства'],
+  },
+  {
+    name: 'Комбиниран Багер',
+    description: 'Универсален комбиниран багер за изкопни и товарни операции. Многофункционално строително оборудване.',
+    image: '/images/equipment-combined.jpg',
+    specs: ['Изкопи', 'Товарене', 'Многофункционален'],
+  },
+  {
+    name: 'Камион с Кран',
+    description: 'Камион, оборудван с кран за тежки товарни операции и полагане на материали.',
+    image: '/images/equipment-crane.jpg',
+    specs: ['Тежко повдигане', 'Полагане на материали', 'Товарни операции'],
+  },
+];
+---
+
+<BaseLayout title="Техника" description="Модерен машинен парк - багери, самосвали, Bobcat товарач, комбинирани багери и кранове на Брежан Транс ЕООД.">
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="container page-hero-content">
+      <span class="section-label">Нашата Техника</span>
+      <h1 class="page-hero-title">
+        <em>Машинен</em> <strong>Парк</strong>
+      </h1>
+      <div class="gold-line"></div>
+    </div>
+  </section>
+
+  <!-- Equipment Grid -->
+  <section class="section">
+    <div class="container">
+      <div class="equipment-intro fade-in">
+        <p>Разполагаме с модерен машинен парк, който ни позволява да изпълняваме проекти от всякакъв мащаб — от малки градински дейности до мащабни строителни обекти.</p>
+      </div>
+
+      <div class="equipment-grid">
+        {equipment.map((item, index) => (
+          <div class={`equipment-card fade-in`} style={`transition-delay: ${index * 0.1}s`}>
+            <div class="equipment-image">
+              <img src={item.image} alt={item.name} loading="lazy" />
+            </div>
+            <div class="equipment-content">
+              <h3>{item.name}</h3>
+              <p>{item.description}</p>
+              <ul class="equipment-specs">
+                {item.specs.map((spec) => (
+                  <li>
+                    <span class="spec-dot"></span>
+                    {spec}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: 10rem 0 5rem;
+    overflow: hidden;
+  }
+
+  .page-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)),
+      url('/images/HeroSection/hero-bg.jpg') center/cover no-repeat;
+    background-color: var(--color-dark);
+  }
+
+  .page-hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    text-transform: uppercase;
+  }
+
+  .page-hero-title em {
+    font-style: italic;
+    -webkit-text-stroke: 1px var(--color-white);
+    color: transparent;
+  }
+
+  .page-hero-title strong {
+    color: var(--color-primary);
+  }
+
+  .equipment-intro {
+    max-width: 700px;
+    margin-bottom: 3rem;
+  }
+
+  .equipment-intro p {
+    color: var(--color-text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .equipment-card {
+    background: var(--color-dark-lighter);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    transition: all var(--transition-normal);
+  }
+
+  .equipment-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .equipment-card:last-child:nth-child(odd) {
+    grid-column: span 2;
+    max-width: 50%;
+    justify-self: center;
+  }
+
+  .equipment-image {
+    height: 100%;
+    min-height: 250px;
+    overflow: hidden;
+  }
+
+  .equipment-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+
+  .equipment-card:hover .equipment-image img {
+    transform: scale(1.05);
+  }
+
+  .equipment-content {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .equipment-content h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--color-primary);
+  }
+
+  .equipment-content p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+
+  .equipment-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .equipment-specs li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    color: var(--color-text);
+  }
+
+  .spec-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .equipment-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .equipment-card:last-child:nth-child(odd) {
+      grid-column: auto;
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .equipment-card {
+      grid-template-columns: 1fr;
+    }
+
+    .equipment-image {
+      min-height: 200px;
+    }
+
+    .page-hero {
+      padding: 8rem 0 3rem;
+    }
+  }
+</style>

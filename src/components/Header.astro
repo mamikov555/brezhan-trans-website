@@ -1,0 +1,415 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navItems = [
+  { label: 'За Нас', href: '/za-nas', children: [
+    { label: 'Нашата История', href: '/za-nas' },
+    { label: 'Нашият Екип', href: '/za-nas#ekip' },
+  ]},
+  { label: 'Услуги', href: '/uslugi', children: [
+    { label: 'Доставка на Материали', href: '/uslugi/dostavka-na-materiali' },
+    { label: 'Земекопни Работи', href: '/uslugi/zemekopni-raboti' },
+    { label: 'Транспорт и Логистика', href: '/uslugi/transport-i-logistika' },
+    { label: 'Градинарски Услуги', href: '/uslugi/gradinarski-uslugi' },
+    { label: 'Селскостопански Услуги', href: '/uslugi/selskostopanski-uslugi' },
+  ]},
+  { label: 'Техника', href: '/tehnika' },
+  { label: 'Кариери', href: '/karieri' },
+  { label: 'Контакти', href: '/kontakti' },
+];
+---
+
+<!-- Top Bar -->
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <div class="top-bar-left">
+      <a href="tel:+359886411157" class="top-bar-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>0886 411 157</span>
+      </a>
+      <a href="mailto:Brezhan.eood@gmail.com" class="top-bar-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        <span>Brezhan.eood@gmail.com</span>
+      </a>
+    </div>
+    <div class="top-bar-right">
+      <span class="top-bar-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>Пон - Пет 7:00 - 17:00</span>
+      </span>
+      <span class="top-bar-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span>Благоевград, България</span>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Main Header -->
+<header class="header" id="header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <span class="logo-text">
+        <span class="logo-name">БРЕЖАН</span>
+        <span class="logo-accent">ТРАНС</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <ul class="nav-list">
+        {navItems.map((item) => (
+          <li class={`nav-item ${item.children ? 'has-dropdown' : ''}`}>
+            <a
+              href={item.href}
+              class={`nav-link ${currentPath.startsWith(item.href) ? 'active' : ''}`}
+            >
+              {item.label}
+              {item.children && (
+                <svg class="dropdown-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              )}
+            </a>
+            {item.children && (
+              <ul class="dropdown">
+                {item.children.map((child) => (
+                  <li>
+                    <a href={child.href} class="dropdown-link">{child.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="/kontakti" class="btn btn-primary header-cta">
+      Безплатна Оферта
+      <span class="chevron-icon">»</span>
+    </a>
+
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Отвори менюто">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-toggle');
+  const nav = document.getElementById('nav');
+  const header = document.getElementById('header');
+
+  toggle?.addEventListener('click', () => {
+    nav?.classList.toggle('open');
+    toggle.classList.toggle('active');
+  });
+
+  // Sticky header
+  let lastScroll = 0;
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.scrollY;
+    if (currentScroll > 100) {
+      header?.classList.add('scrolled');
+    } else {
+      header?.classList.remove('scrolled');
+    }
+    lastScroll = currentScroll;
+  });
+
+  // Close mobile nav on link click
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      nav?.classList.remove('open');
+      toggle?.classList.remove('active');
+    });
+  });
+</script>
+
+<style>
+  /* Top Bar */
+  .top-bar {
+    background: var(--color-black);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 0;
+    font-size: 0.85rem;
+  }
+
+  .top-bar-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .top-bar-left,
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .top-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast);
+  }
+
+  a.top-bar-item:hover {
+    color: var(--color-primary);
+  }
+
+  .top-bar-item svg {
+    flex-shrink: 0;
+  }
+
+  /* Header */
+  .header {
+    background: var(--color-dark);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: all var(--transition-normal);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .header.scrolled {
+    background: rgba(26, 26, 26, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+  }
+
+  /* Logo */
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .logo-text {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
+
+  .logo-name {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--color-white);
+    letter-spacing: 2px;
+  }
+
+  .logo-accent {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    letter-spacing: 2px;
+  }
+
+  /* Navigation */
+  .nav-list {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-white);
+    transition: color var(--transition-fast);
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: var(--color-primary);
+  }
+
+  .dropdown-arrow {
+    transition: transform var(--transition-fast);
+  }
+
+  .nav-item:hover .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown */
+  .dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 250px;
+    background: var(--color-dark-lighter);
+    border-top: 3px solid var(--color-primary);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all var(--transition-normal);
+    z-index: 100;
+  }
+
+  .nav-item:hover .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .dropdown-link {
+    display: block;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all var(--transition-fast);
+  }
+
+  .dropdown-link:hover {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    padding-left: 1.5rem;
+  }
+
+  /* Header CTA */
+  .header-cta {
+    font-size: 0.8rem;
+  }
+
+  /* Mobile Toggle */
+  .mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+
+  .mobile-toggle span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: var(--color-white);
+    transition: all var(--transition-normal);
+  }
+
+  .mobile-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .mobile-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .mobile-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .top-bar-right {
+      display: none;
+    }
+
+    .header-cta {
+      display: none;
+    }
+
+    .mobile-toggle {
+      display: flex;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 300px;
+      height: 100vh;
+      background: var(--color-dark);
+      padding: 5rem 2rem 2rem;
+      transition: right var(--transition-normal);
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .nav.open {
+      right: 0;
+    }
+
+    .nav-list {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+    }
+
+    .nav-link {
+      padding: 1rem 0;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .dropdown {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      border-top: none;
+      background: transparent;
+      padding-left: 1rem;
+    }
+
+    .dropdown-link {
+      padding: 0.5rem 0;
+      border-bottom: none;
+      font-size: 0.85rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .top-bar-left {
+      flex-direction: column;
+      gap: 0.25rem;
+      align-items: flex-start;
+    }
+
+    .logo-name,
+    .logo-accent {
+      font-size: 1.2rem;
+    }
+  }
+</style>

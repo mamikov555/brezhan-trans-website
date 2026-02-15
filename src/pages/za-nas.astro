@@ -1,0 +1,242 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTASection from '../components/CTASection.astro';
+---
+
+<BaseLayout title="За Нас" description="Научете повече за Брежан Транс ЕООД - вашият надежден партньор в транспортните и строителни услуги в Благоевград.">
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="container page-hero-content">
+      <span class="section-label">За Нас</span>
+      <h1 class="page-hero-title">
+        <em>Нашата</em> <strong>История</strong>
+      </h1>
+      <div class="gold-line"></div>
+    </div>
+  </section>
+
+  <!-- About Main -->
+  <section class="section">
+    <div class="container about-main-grid">
+      <div class="about-text fade-in-left">
+        <h2>Надежден Партньор в Транспорта и Строителството</h2>
+        <div class="gold-line"></div>
+        <p>
+          Брежан Транс ЕООД предоставя комплексни транспортни и строителни услуги в Благоевград и региона. Нашата компания предлага интегрирани решения за доставка на строителни материали, земекопни работи и логистика за търговски и жилищни клиенти.
+        </p>
+        <p>
+          От скромните ни начала до иновативното ни бъдеще, открийте как нашата страст е движещата сила на Брежан Транс за поколения напред.
+        </p>
+        <p>
+          Осигуряваме експертна подкрепа за всеки аспект от вашия проект, включително проектиране, доставка на материали и консултации. Услугите ни покриват район от 80 км около нашата база в Благоевград.
+        </p>
+      </div>
+      <div class="about-image fade-in-right">
+        <img src="/images/Logo/BrezhanLogo.jpg" alt="Брежан Транс ЕООД - компания" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section values-section">
+    <div class="container">
+      <div class="values-header fade-in">
+        <span class="section-label">Нашите Ценности</span>
+        <h2 class="section-title">Защо Да Изберете Нас</h2>
+        <div class="gold-line"></div>
+      </div>
+      <div class="values-grid">
+        <div class="value-card fade-in" style="transition-delay: 0s">
+          <div class="value-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Надеждност</h3>
+          <p>Гарантираме навременна доставка и качествено изпълнение на всеки проект.</p>
+        </div>
+        <div class="value-card fade-in" style="transition-delay: 0.15s">
+          <div class="value-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+          <h3>Бързина</h3>
+          <p>Разполагаме с флот от техника за бърза и ефективна работа по всеки проект.</p>
+        </div>
+        <div class="value-card fade-in" style="transition-delay: 0.3s">
+          <div class="value-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3>Комплексност</h3>
+          <p>Предлагаме пълен набор от услуги — от доставка до полагане и транспорт.</p>
+        </div>
+        <div class="value-card fade-in" style="transition-delay: 0.45s">
+          <div class="value-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </div>
+          <h3>Най-Добри Цени</h3>
+          <p>Конкурентни цени за всички наши услуги, без компромис с качеството.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="section" id="ekip">
+    <div class="container">
+      <div class="fade-in">
+        <span class="section-label">Нашият Екип</span>
+        <h2 class="section-title">Професионалисти в Действие</h2>
+        <div class="gold-line"></div>
+        <p class="team-text">
+          Нашият екип от опитни специалисти е готов да се справи с всякакъв проект — от малки градински задачи до мащабни строителни дейности. С години практически опит и отдаденост към качеството, ние осигуряваме безупречно изпълнение на всяка поръчка.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: 10rem 0 5rem;
+    overflow: hidden;
+  }
+
+  .page-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)),
+      url('/images/HeroSection/hero-bg.jpg') center/cover no-repeat;
+    background-color: var(--color-dark);
+  }
+
+  .page-hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    text-transform: uppercase;
+  }
+
+  .page-hero-title em {
+    font-style: italic;
+    -webkit-text-stroke: 1px var(--color-white);
+    color: transparent;
+  }
+
+  .page-hero-title strong {
+    color: var(--color-primary);
+  }
+
+  .about-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-text h2 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin-bottom: 1rem;
+  }
+
+  .about-text p {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  .about-image img {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+  }
+
+  .values-section {
+    background: var(--color-dark-lighter);
+  }
+
+  .values-header {
+    margin-bottom: 3rem;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .value-card {
+    padding: 2rem;
+    background: var(--color-dark-card);
+    text-align: center;
+    transition: all var(--transition-normal);
+  }
+
+  .value-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-top: 3px solid var(--color-primary);
+  }
+
+  .value-icon {
+    color: var(--color-primary);
+    margin-bottom: 1.25rem;
+  }
+
+  .value-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .value-card p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .team-text {
+    max-width: 700px;
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 1024px) {
+    .about-main-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .values-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .page-hero {
+      padding: 8rem 0 3rem;
+    }
+  }
+</style>

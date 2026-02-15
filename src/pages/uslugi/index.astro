@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTASection from '../../components/CTASection.astro';
+
+const services = [
+  {
+    title: 'Доставка на Строителни Материали',
+    description: 'Доставка на скална маса от Тунел Железница, пясък, фракция, баластра, дренажен филц и други инертни материали на най-добри цени.',
+    image: '/images/Services/DostavkaFiltsFraktsia-1.jpg',
+    href: '/uslugi/dostavka-na-materiali',
+    features: ['Скална маса', 'Пясък', 'Фракция', 'Баластра', 'Дренажен филц'],
+  },
+  {
+    title: 'Земекопни Работи',
+    description: 'Изкопни работи за основи на жилищни и търговски сгради, подготовка на терен, изравняване на площадки и копаене на канали.',
+    image: '/images/Services/Izkop-1.jpg',
+    href: '/uslugi/zemekopni-raboti',
+    features: ['Изкопи за основи', 'Терени', 'Канали', 'Нивелиране'],
+  },
+  {
+    title: 'Транспорт и Логистика',
+    description: 'Флот от самосвали с различна товароносимост, MAN тежкотоварни автомобили и транспорт на строителни материали и отпадъци.',
+    image: '/images/Services/IzvozNaMateriali-1.jpg',
+    href: '/uslugi/transport-i-logistika',
+    features: ['Самосвали', 'MAN камиони', 'Извозване', 'Товарене'],
+  },
+  {
+    title: 'Градинарски Услуги',
+    description: 'Доставка на хумус, декоративна растителност и градински материали за жилищни и търговски проекти.',
+    image: '/images/Services/ButaneNaSgradi.jpg',
+    href: '/uslugi/gradinarski-uslugi',
+    features: ['Хумус', 'Декоративна растителност', 'Градински материали'],
+  },
+  {
+    title: 'Селскостопански Услуги',
+    description: 'Доставка на пивоварна каша за животновъдство и селскостопански транспортни услуги в региона.',
+    image: '/images/Services/HumusDostavka.jpg',
+    href: '/uslugi/selskostopanski-uslugi',
+    features: ['Пивоварна каша', 'Фуражни доставки', 'Селскостопански транспорт'],
+  },
+];
+---
+
+<BaseLayout title="Услуги" description="Пълна гама от транспортни и строителни услуги - доставка на материали, земекопни работи, транспорт, градинарство и селскостопански услуги.">
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="container page-hero-content">
+      <span class="section-label">Какво Предлагаме</span>
+      <h1 class="page-hero-title">
+        <em>Нашите</em> <strong>Услуги</strong>
+      </h1>
+      <div class="gold-line"></div>
+    </div>
+  </section>
+
+  <!-- Services List -->
+  <section class="section">
+    <div class="container">
+      {services.map((service, index) => (
+        <article class={`service-row ${index % 2 !== 0 ? 'reverse' : ''} fade-in`}>
+          <div class="service-row-image">
+            <img src={service.image} alt={service.title} loading="lazy" />
+          </div>
+          <div class="service-row-content">
+            <h2>{service.title}</h2>
+            <div class="gold-line"></div>
+            <p>{service.description}</p>
+            <ul class="service-features">
+              {service.features.map((f) => (
+                <li>
+                  <span class="feature-check">✓</span>
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <a href={service.href} class="btn-link">
+              Научете Повече <span class="arrow">»</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CTASection />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    padding: 10rem 0 5rem;
+    overflow: hidden;
+  }
+
+  .page-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+      linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)),
+      url('/images/HeroSection/hero-bg.jpg') center/cover no-repeat;
+    background-color: var(--color-dark);
+  }
+
+  .page-hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .page-hero-title {
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    text-transform: uppercase;
+  }
+
+  .page-hero-title em {
+    font-style: italic;
+    -webkit-text-stroke: 1px var(--color-white);
+    color: transparent;
+  }
+
+  .page-hero-title strong {
+    color: var(--color-primary);
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    padding: 3rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .service-row:last-child {
+    border-bottom: none;
+  }
+
+  .service-row.reverse {
+    direction: rtl;
+  }
+
+  .service-row.reverse > * {
+    direction: ltr;
+  }
+
+  .service-row-image {
+    overflow: hidden;
+  }
+
+  .service-row-image img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+  }
+
+  .service-row:hover .service-row-image img {
+    transform: scale(1.05);
+  }
+
+  .service-row-content h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .service-row-content p {
+    color: var(--color-text-muted);
+    line-height: 1.8;
+  }
+
+  .service-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.5rem 0;
+  }
+
+  .service-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--color-text);
+    background: var(--color-dark-lighter);
+    padding: 0.5rem 1rem;
+  }
+
+  .feature-check {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+
+  @media (max-width: 768px) {
+    .service-row {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .service-row.reverse {
+      direction: ltr;
+    }
+
+    .page-hero {
+      padding: 8rem 0 3rem;
+    }
+  }
+</style>
