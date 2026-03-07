@@ -54,7 +54,7 @@ const services = [
       {services.map((service, index) => (
         <article class={`service-row ${index % 2 !== 0 ? 'reverse' : ''} fade-in`}>
           <div class="service-row-image">
-            <img src={service.image} alt={service.title} loading="lazy" />
+            <img src={service.image} alt={`${service.title} — Брежан Транс, Благоевград`} loading="lazy" width="640" height="350" />
           </div>
           <div class="service-row-content">
             <h2>{service.title}</h2>

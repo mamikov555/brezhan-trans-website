@@ -3,25 +3,25 @@
 const services = [
   {
     title: 'Доставка на Материали',
-    subtitle: 'Инертни материали Благоевград',
+    subtitle: 'Пясък, чакъл, скална маса и филц — бърза доставка в региона',
     image: '/images/Services/DostavkaFiltsFraktsia-1.jpg',
     href: '/uslugi/dostavka-na-materiali',
   },
   {
     title: 'Земекопни Работи',
-    subtitle: 'Изкопни дейности Благоевград',
+    subtitle: 'Изкопи за основи, терени и комуникации — с багер и Bobcat',
     image: '/images/Services/Izkop-1.jpg',
     href: '/uslugi/zemekopni-raboti',
   },
   {
     title: 'Транспортни услуги',
-    subtitle: 'Транспортни услуги Благоевград',
+    subtitle: 'Превоз на товари и материали из цяла Югозападна България',
     image: '/images/Services/IzvozNaMateriali-1.jpg',
     href: '/uslugi/transport-i-logistika',
   },
   {
     title: 'Селскостопански Услуги',
-    subtitle: 'Селскостопански доставки',
+    subtitle: 'Доставка на хумус и пивоварна каша за ферми',
     image: '/images/Services/HumusDostavka.jpg',
     href: '/uslugi/selskostopanski-uslugi',
   },
@@ -32,12 +32,10 @@ const allTags = [
   { label: 'Земекопни Работи', href: '/uslugi/zemekopni-raboti' },
   { label: 'Транспорт', href: '/uslugi/transport-i-logistika' },
   { label: 'Селско Стопанство', href: '/uslugi/selskostopanski-uslugi' },
-  { label: 'Скална Маса', href: '/uslugi/dostavka-na-materiali' },
-  { label: 'Товарене', href: '/uslugi/transport-i-logistika' },
 ];
 ---
 
-<section class="services-section section">
+<section class="services-section section" id="servicesSection" tabindex="0">
   <div class="container">
     <div class="services-header fade-in">
       <span class="section-label">Какво Правим Най-Добре</span>
@@ -59,7 +57,8 @@ const allTags = [
         {services.map((service) => (
           <div class="service-card">
             <div class="service-card-image">
-              <img src={service.image} alt={service.title} loading="lazy" />
+              <!-- TODO: Unique photo needed for each service card -->
+              <img src={service.image} alt={`${service.title} — Брежан Транс, Благоевград`} loading="lazy" width="760" height="520" />
               <a href={service.href} class="service-card-arrow" aria-label={`Виж ${service.title}`}>
                 <span>»</span>
               </a>
@@ -83,6 +82,7 @@ const allTags = [
 <script>
   const track = document.getElementById('carouselTrack');
   const progress = document.getElementById('carouselProgress');
+  const section = document.getElementById('servicesSection');
 
   if (track) {
     const updateProgress = () => {
@@ -126,6 +126,40 @@ const allTags = [
       const walk = (x - startX) * 2;
       track.scrollLeft = scrollLeft - walk;
     });
+
+    // Keyboard arrows: only when section is in view
+    let sectionVisible = false;
+    const cardWidth = 380 + 24; // card width + gap
+
+    if (section) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            sectionVisible = entry.isIntersecting;
+          });
+        },
+        { threshold: 0.2 }
+      );
+      observer.observe(section);
+    }
+
+    const handleKeydown = (e: KeyboardEvent) => {
+      if (!sectionVisible || !track) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      // Don't interfere if user is typing in an input/textarea
+      const target = e.target as HTMLElement;
+      if (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable) return;
+
+      e.preventDefault();
+      const step = cardWidth;
+      if (e.key === 'ArrowRight') {
+        track.scrollBy({ left: step, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: -step, behavior: 'smooth' });
+      }
+    };
+
+    document.addEventListener('keydown', handleKeydown);
   }
 </script>
 

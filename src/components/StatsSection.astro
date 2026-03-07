@@ -1,25 +1,66 @@
 ---
 // Stats / Advantages section
 const stats = [
-  { number: '10+', label: 'Години Опит' },
-  { number: '500+', label: 'Завършени Проекта' },
-  { number: '80km+', label: 'Район на Обслужване' },
-  { number: '100%', label: 'Доволни Клиенти' },
+  { number: 15, suffix: '+', label: 'Години Опит' },
+  { number: 50, suffix: '+', label: 'Завършени Проекта' },
+  { number: 80, suffix: 'km+', label: 'Район на Обслужване' },
+  { number: 95, suffix: '%+', label: 'Повторни Клиенти' },
 ];
 ---
 
-<section class="stats-section">
+<section class="stats-section" id="statsSection">
   <div class="container">
     <div class="stats-grid">
       {stats.map((stat, i) => (
         <div class="stat-item fade-in" style={`transition-delay: ${i * 0.1}s`}>
-          <span class="stat-number">{stat.number}</span>
+          <span class="stat-number" data-target={stat.number} data-suffix={stat.suffix}>0</span>
           <span class="stat-label">{stat.label}</span>
         </div>
       ))}
     </div>
   </div>
 </section>
+
+<script>
+  function animateCounter(el: HTMLElement) {
+    const target = parseInt(el.dataset.target || '0', 10);
+    const suffix = el.dataset.suffix || '';
+    const duration = 2000;
+    const start = performance.now();
+
+    function update(now: number) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = String(current);
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        el.textContent = target + suffix;
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  const section = document.getElementById('statsSection');
+  if (section) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          section.querySelectorAll('.stat-number').forEach(el => {
+            animateCounter(el as HTMLElement);
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    observer.observe(section);
+  }
+</script>
 
 <style>
   .stats-section {
