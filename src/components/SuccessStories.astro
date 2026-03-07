@@ -36,7 +36,7 @@ const stories = [
 ];
 ---
 
-<section class="stories-section section">
+<section class="stories-section section" aria-label="Проекти">
   <div class="container">
     <div class="stories-header fade-in">
       <span class="section-label">Завършени Проекти</span>
@@ -76,8 +76,8 @@ const stories = [
     </div>
 
     <div class="stories-bottom fade-in">
-      <a href="/kontakti" class="btn btn-primary">
-        Вижте Повече Проекти <span class="chevron-icon">»</span>
+      <a href="/kontakti" class="btn btn-primary btn-cta" aria-label="Обадете се за вашия проект">
+        Обадете се за Вашия Проект <span class="chevron-icon">»</span>
       </a>
     </div>
   </div>
@@ -113,7 +113,7 @@ const stories = [
   .stories-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    gap: 2.25rem;
   }
 
   /* Story Card */
@@ -130,7 +130,7 @@ const stories = [
 
   .story-image {
     position: relative;
-    height: 240px;
+    height: 280px;
     overflow: hidden;
   }
 
@@ -166,18 +166,18 @@ const stories = [
   }
 
   .story-content {
-    padding: 1.5rem;
+    padding: 1.75rem;
   }
 
   .story-title {
-    font-size: 1.1rem;
+    font-size: 1.2rem;
     font-weight: 700;
     color: var(--color-white);
     margin-bottom: 0.75rem;
   }
 
   .story-description {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: var(--color-text-muted);
     line-height: 1.7;
     margin-bottom: 1.25rem;

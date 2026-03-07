@@ -3,7 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CTASection from '../components/CTASection.astro';
 ---
 
-<BaseLayout title="За Нас" description="Научете повече за Брежан Транс ЕООД - вашият надежден партньор в транспортните, земекопните и логистичните услуги в Благоевград.">
+<BaseLayout
+  title="За Нас | Брежан Транс ЕООД — Транспортна Фирма Благоевград от 2007 г."
+  description="Научете повече за Брежан Транс ЕООД — транспортна фирма от Благоевград с 10+ години опит. Собствена техника, опитен екип, коректно обслужване."
+  ogTitle="За Нас | Брежан Транс ЕООД — Благоевград"
+  ogDescription="Транспортна фирма от Благоевград с 10+ години опит. Собствена техника, опитен екип."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://brezhanstrans.netlify.app/" },
+      { "@type": "ListItem", "position": 2, "name": "За Нас", "item": "https://brezhanstrans.netlify.app/za-nas" }
+    ]
+  })} />
 
   <!-- Page Hero -->
   <section class="page-hero">

@@ -8,7 +8,87 @@ import SuccessStories from '../components/SuccessStories.astro';
 import CTASection from '../components/CTASection.astro';
 ---
 
-<BaseLayout title="Начало" description="Брежан Транс ЕООД - Комплексни транспортни, земекопни и логистични услуги в Благоевград. Доставка на материали, земекопни работи, транспорт и логистика на най-добри цени.">
+<BaseLayout
+  title="Брежан Транс ЕООД | Транспортни и Земекопни Услуги Благоевград, София"
+  description="Брежан Транс ЕООД — транспортни, земекопни и логистични услуги в Благоевград и София от 2007 г. Доставка на инертни материали, изкопни дейности, селскостопански доставки. ☎ 0886 411 157"
+  keywords="транспортни услуги Благоевград, земекопни работи Благоевград, доставка инертни материали, изкопни дейности, транспортна фирма Благоевград, доставка чакъл, доставка пясък, транспортни услуги София"
+  canonical="https://brezhanstrans.netlify.app/"
+>
+  <!-- LocalBusiness + WebSite + WebPage structured data -->
+  <!-- TODO: Confirm working hours with client -->
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://brezhanstrans.netlify.app/#business",
+        "name": "Брежан Транс ЕООД",
+        "alternateName": "Brezhan Trans EOOD",
+        "description": "Транспортни, земекопни и логистични услуги в Благоевград, София и региона. Доставка на инертни материали, изкопни дейности, селскостопански доставки.",
+        "url": "https://brezhanstrans.netlify.app/",
+        "telephone": "+359886411157",
+        "email": "Brezhan.eood@gmail.com",
+        "foundingDate": "2007",
+        "image": "https://brezhanstrans.netlify.app/images/Logo/BrezhanLogo-removebg-preview.png",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://brezhanstrans.netlify.app/images/Logo/BrezhanLogo-removebg-preview.png"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Благоевград",
+          "addressRegion": "Благоевградска област",
+          "addressCountry": "BG"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 42.0107,
+          "longitude": 23.0945
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Благоевград", "@id": "https://www.wikidata.org/wiki/Q7864" },
+          { "@type": "City", "name": "София", "@id": "https://www.wikidata.org/wiki/Q472" },
+          { "@type": "AdministrativeArea", "name": "Благоевградска област" },
+          { "@type": "AdministrativeArea", "name": "Софийска област" }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "07:00",
+            "closes": "18:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "08:00",
+            "closes": "14:00"
+          }
+        ],
+        "priceRange": "$$",
+        "sameAs": []
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://brezhanstrans.netlify.app/#website",
+        "url": "https://brezhanstrans.netlify.app/",
+        "name": "Брежан Транс ЕООД",
+        "description": "Транспортни, земекопни и логистични услуги в Благоевград и София",
+        "publisher": { "@id": "https://brezhanstrans.netlify.app/#business" },
+        "inLanguage": "bg"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://brezhanstrans.netlify.app/#webpage",
+        "url": "https://brezhanstrans.netlify.app/",
+        "name": "Брежан Транс ЕООД | Транспортни и Земекопни Услуги Благоевград, София",
+        "isPartOf": { "@id": "https://brezhanstrans.netlify.app/#website" },
+        "about": { "@id": "https://brezhanstrans.netlify.app/#business" },
+        "inLanguage": "bg"
+      }
+    ]
+  })} />
+
   <Hero />
   <AboutSection />
   <ServicesCarousel />

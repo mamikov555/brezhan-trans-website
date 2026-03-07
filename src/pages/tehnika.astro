@@ -42,7 +42,20 @@ const equipment = [
 ];
 ---
 
-<BaseLayout title="Техника" description="Модерен машинен парк - ротационен колесен багер 17т, мини багер 2.5т, Bobcat 873, самосвали Scania 15-кубика, MAN камиони и бусове до 3.5т.">
+<BaseLayout
+  title="Нашата Техника | Камиони, Багери и Земекопна Техника | Брежан Транс"
+  description="Разгледайте техниката на Брежан Транс ЕООД — камиони, багери, фадроми за транспорт и земекопни работи в Благоевград и София."
+  ogTitle="Нашата Техника | Брежан Транс ЕООД"
+  ogDescription="Камиони, багери, фадроми за транспорт и земекопни работи в Благоевград и София."
+>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://brezhanstrans.netlify.app/" },
+      { "@type": "ListItem", "position": 2, "name": "Техника", "item": "https://brezhanstrans.netlify.app/tehnika" }
+    ]
+  })} />
 
   <!-- Page Hero -->
   <section class="page-hero">

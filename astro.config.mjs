@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://brezhantrans.bg',
+  site: 'https://brezhanstrans.netlify.app',
   compressHTML: true,
   integrations: [sitemap()],
   build: {

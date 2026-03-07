@@ -1,0 +1,17 @@
+# Trailing slash normalization
+/uslugi/    /uslugi    301
+/za-nas/    /za-nas    301
+/kontakti/  /kontakti  301
+/tehnika/   /tehnika   301
+
+# Common English alternatives
+/services   /uslugi    301
+/about      /za-nas    301
+/contact    /kontakti  301
+/contacts   /kontakti  301
+
+# Legacy redirect
+/uslugi/gradinarski-uslugi  /uslugi/transport-i-logistika  301
+
+# 404 fallback
+/*          /404.html  404

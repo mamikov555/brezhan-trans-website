@@ -54,7 +54,7 @@ const navItems = [
       <img src="/images/Logo/BrezhanLogo-removebg-preview.png" alt="Брежан Транс ЕООД" class="logo-img" />
     </a>
 
-    <nav class="nav" id="nav">
+    <nav class="nav" id="nav" aria-label="Основна навигация">
       <ul class="nav-list">
         {navItems.map((item) => (
           <li class={`nav-item ${item.children ? 'has-dropdown' : ''}`}>
