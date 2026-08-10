@@ -44,7 +44,6 @@ p { max-width: 70ch; }
 .section-paper { background: var(--paper-2); }
 .eyebrow { display: inline-flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; color: var(--brand-deep); font-family: var(--font-heading); font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .section-dark .eyebrow { color: var(--brand); }
-.eyebrow::before { content: ''; width: 2.4rem; height: 2px; background: currentColor; }
 .section-heading { max-width: 920px; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .section-heading p { margin: 1.5rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.18rem); }
 .section-dark .section-heading p { color: rgba(255,255,255,.65); }
