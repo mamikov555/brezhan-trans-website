@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { contact } from '../data/site';
+---
+
+<BaseLayout title="Поверителност | Брежан Транс" description="Информация за обработването на данни при изпращане на запитване до Брежан Транс.">
+  <PageHero eyebrow="Поверителност" title="Данни само за отговор на запитването." intro="Тук обясняваме каква информация се изпраща през формата и за какво се използва." image="/images/HeroSection/hero-bg-2.jpg" />
+  <section class="section privacy" data-testid="privacy-content">
+    <div class="container privacy-grid">
+      <aside class="reveal"><span class="eyebrow">Последна редакция</span><strong>Текуща версия</strong></aside>
+      <div class="privacy-copy reveal">
+        <h2 data-testid="privacy-title">Как обработваме запитванията</h2>
+        <h3>Какви данни изпращате</h3>
+        <p>Формата може да съдържа име, телефон, имейл, местоположение на обекта, избрана услуга и свободно описание.</p>
+        <h3>За какво се използват</h3>
+        <p>Данните се използват, за да бъде разгледано запитването, да се уточни необходимата услуга и да се осъществи обратна връзка.</p>
+        <h3>Изпращане на формата</h3>
+        <p>Формата използва услугата FormSubmit за препращане на съдържанието към публичния фирмен имейл. Не изпращайте чувствителни лични или финансови данни.</p>
+        <h3>Контакт</h3>
+        <p>За въпрос относно изпратено запитване пишете на <a href={contact.emailHref} data-testid="privacy-email-link">{contact.email}</a> или се обадете на <a href={contact.phoneHref} data-testid="privacy-phone-link">{contact.phone}</a>.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-grid { display: grid; grid-template-columns: .4fr 1fr; gap: clamp(3rem, 8vw, 8rem); }
+  .privacy aside strong { display: block; }
+  .privacy-copy { max-width: 780px; }
+  .privacy-copy h2 { margin-bottom: 3rem; }
+  .privacy-copy h3 { margin: 2rem 0 .7rem; font-size: 1.2rem; }
+  .privacy-copy p { color: var(--muted); }
+  .privacy-copy a { color: var(--brand-deep); text-decoration: underline; }
+  @media (max-width: 700px) { .privacy-grid { grid-template-columns: 1fr; } }
+</style>

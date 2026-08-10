@@ -1,0 +1,120 @@
+---
+const compact = Astro.props.compact ?? false;
+const services = ['Земекопни работи', 'Инертни материали', 'Транспорт', 'Селскостопанска доставка', 'Комбинирана услуга', 'Не съм сигурен'];
+---
+
+<form
+  class:list={['quote-form', compact && 'quote-form--compact']}
+  id="quote-form"
+  action="https://formsubmit.co/Brezhan.eood@gmail.com"
+  method="POST"
+  data-testid="quote-request-form"
+>
+  <input type="hidden" name="_subject" value="Ново запитване от brezhanstrans.netlify.app" />
+  <input type="hidden" name="_template" value="table" />
+  <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="honey" aria-hidden="true" />
+
+  <fieldset data-testid="quote-service-options">
+    <legend>Какво ви е необходимо?</legend>
+    <div class="service-options">
+      {services.map((service, index) => (
+        <label data-testid={`quote-service-option-${index + 1}`}>
+          <input type="radio" name="Услуга" value={service} required={index === 0} />
+          <span>{service}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="form-grid">
+    <label>
+      <span>Къде е обектът? *</span>
+      <input type="text" name="Местоположение" required maxlength="150" autocomplete="street-address" placeholder="Населено място / адрес" data-testid="quote-location-input" />
+    </label>
+    <label>
+      <span>Телефон *</span>
+      <input type="tel" name="Телефон" required maxlength="30" autocomplete="tel" placeholder="0888 123 456" data-testid="quote-phone-input" />
+    </label>
+    <label>
+      <span>Име *</span>
+      <input type="text" name="Име" required minlength="2" maxlength="100" autocomplete="name" placeholder="Вашето име" data-testid="quote-name-input" />
+    </label>
+    <label>
+      <span>Имейл</span>
+      <input type="email" name="Имейл" maxlength="254" autocomplete="email" placeholder="По желание" data-testid="quote-email-input" />
+    </label>
+  </div>
+
+  <label class="message-field">
+    <span>Накратко за проекта *</span>
+    <textarea name="Описание" required minlength="10" maxlength="3000" rows="5" placeholder="Какво трябва да се направи, ориентировъчно количество или особености на достъпа..." data-testid="quote-message-input"></textarea>
+  </label>
+
+  <label class="consent">
+    <input type="checkbox" name="Съгласие" value="Да" required data-testid="quote-consent-checkbox" />
+    <span>Съгласен/на съм данните ми да бъдат използвани за отговор на запитването. <a href="/poveritelnost" data-testid="quote-privacy-link">Поверителност</a></span>
+  </label>
+
+  <button class="btn btn-primary" type="submit" data-testid="quote-submit-button">Изпратете запитване</button>
+  <p class="form-status" id="form-status" role="status" aria-live="polite" data-testid="quote-form-status"></p>
+</form>
+
+<script>
+  const form = document.getElementById('quote-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const data = new FormData(form);
+    if (String(data.get('_honey') || '').trim()) return;
+    button.disabled = true;
+    button.textContent = 'Изпращане…';
+    status!.textContent = '';
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/Brezhan.eood@gmail.com', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: data,
+      });
+      if (!response.ok) throw new Error('form error');
+      form.reset();
+      status!.textContent = 'Благодарим. Запитването беше изпратено успешно.';
+      status?.classList.add('success');
+    } catch {
+      status!.innerHTML = 'Възникна проблем. Обадете се на <a href="tel:+359886411157">0886 411 157</a> или пишете на <a href="mailto:Brezhan.eood@gmail.com">Brezhan.eood@gmail.com</a>.';
+      status?.classList.add('error');
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Изпратете запитване';
+    }
+  });
+</script>
+
+<style>
+  .quote-form { padding: clamp(1.5rem, 4vw, 3rem); background: var(--paper); color: var(--ink); border-top: 5px solid var(--brand); }
+  .quote-form fieldset { margin: 0 0 2rem; padding: 0; border: 0; }
+  .quote-form legend, .quote-form label > span:first-child { display: block; margin-bottom: .7rem; font-family: var(--font-heading); font-size: .78rem; font-weight: 800; letter-spacing: .04em; }
+  .service-options { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .service-options label { cursor: pointer; }
+  .service-options input { position: absolute; opacity: 0; pointer-events: none; }
+  .service-options span { display: block; margin: 0 !important; padding: .65rem .85rem; border: 1px solid var(--line); font-family: var(--font-body) !important; font-size: .84rem !important; font-weight: 600 !important; transition: background-color .2s ease, border-color .2s ease; }
+  .service-options input:focus-visible + span { outline: 3px solid var(--brand); outline-offset: 2px; }
+  .service-options input:checked + span { border-color: var(--brand-deep); background: var(--brand); }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .quote-form label { display: block; }
+  .quote-form input:not([type="radio"]):not([type="checkbox"]), .quote-form textarea { width: 100%; border: 1px solid var(--line); border-radius: 0; padding: .9rem 1rem; background: var(--white); color: var(--ink); transition: border-color .2s ease, box-shadow .2s ease; }
+  .quote-form input:focus, .quote-form textarea:focus { border-color: var(--brand-deep); box-shadow: inset 4px 0 0 var(--brand); outline: none; }
+  .message-field { margin-top: 1.2rem; }
+  .quote-form textarea { min-height: 145px; resize: vertical; }
+  .consent { display: flex !important; align-items: flex-start; gap: .7rem; margin: 1.2rem 0; color: var(--muted); font-size: .78rem; }
+  .consent input { width: 18px; height: 18px; margin-top: .2rem; accent-color: var(--brand-deep); }
+  .consent span { margin: 0 !important; font: inherit !important; letter-spacing: 0 !important; }
+  .consent a { text-decoration: underline; }
+  .quote-form .btn { width: 100%; }
+  .quote-form .btn:disabled { cursor: wait; opacity: .65; }
+  .form-status { min-height: 1.5rem; margin: 1rem 0 0; font-weight: 700; }
+  .form-status.success { color: #326b36; }
+  .form-status.error { color: #9d2424; }
+  .honey { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; }
+  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+</style>

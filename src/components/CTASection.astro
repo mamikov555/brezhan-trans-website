@@ -1,92 +1,40 @@
 ---
-// Call to Action section - optional image prop for per-page background
+import { contact } from '../data/site';
 interface Props {
   image?: string;
+  title?: string;
+  text?: string;
+  button?: string;
 }
-const { image = '/images/HeroSection/hero-bg.jpg' } = Astro.props;
-const bgStyle = `background-image: linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)), url('${image}');`;
+const {
+  image = '/images/HeroSection/hero-bg-3.jpg',
+  title = 'Имате обект? Нека уточним какво ще е необходимо.',
+  text = 'Изпратете местоположение и кратко описание. Ще уточним необходимите материали, техника и транспорт.',
+  button = 'Поискайте оферта',
+} = Astro.props;
 ---
 
-<section class="cta-section" aria-label="Свържете се">
-  <div class="cta-bg" style={bgStyle}></div>
-  <div class="container cta-content fade-in">
-    <h2 class="cta-title">Получете оферта до 1 час</h2>
-    <p class="cta-text">
-      Безплатна консултация за всеки проект. Доставка на материали, земекопни работи и транспорт на коректни цени.
-    </p>
-    <div class="cta-actions">
-      <a href="/kontakti" class="btn btn-primary">
-        Свържете Се С Нас <span class="chevron-icon">»</span>
-      </a>
-      <a href="tel:+359886411157" class="btn btn-outline cta-phone-btn">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-        </svg>
-        0886 411 157
-      </a>
+<section class="closing-cta" data-testid="closing-cta-section">
+  <div class="closing-cta__image"><img src={image} alt="Техника на Брежан Транс на работен обект" loading="lazy" width="1200" height="800" /></div>
+  <div class="closing-cta__content reveal">
+    <span class="eyebrow">Следващият обект</span>
+    <h2 data-testid="closing-cta-title">{title}</h2>
+    <p data-testid="closing-cta-text">{text}</p>
+    <div class="closing-cta__actions">
+      <a class="btn btn-primary" href="/kontakti#zapitvane" data-testid="closing-cta-quote-link">{button}</a>
+      <a class="btn btn-outline" href={contact.phoneHref} data-testid="closing-cta-phone-link">{contact.phone}</a>
     </div>
   </div>
 </section>
 
 <style>
-  .cta-section {
-    position: relative;
-    padding: 6rem 0;
-    text-align: center;
-    overflow: hidden;
-  }
-
-  .cta-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-color: var(--color-dark);
-  }
-
-  .cta-content {
-    position: relative;
-    z-index: 1;
-    max-width: 700px;
-    margin: 0 auto;
-  }
-
-  .cta-title {
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    margin-bottom: 1.25rem;
-    color: var(--color-white);
-  }
-
-  .cta-text {
-    font-size: 1.05rem;
-    color: var(--color-text-muted);
-    line-height: 1.8;
-    margin-bottom: 2.5rem;
-  }
-
-  .cta-actions {
-    display: flex;
-    justify-content: center;
-    gap: 1.25rem;
-    flex-wrap: wrap;
-  }
-
-  .cta-phone-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1.1rem;
-    font-weight: 700;
-  }
-
-  @media (max-width: 600px) {
-    .cta-actions {
-      flex-direction: column;
-      align-items: center;
-    }
-  }
+  .closing-cta { min-height: 680px; display: grid; grid-template-columns: 1.1fr .9fr; background: var(--ink); color: var(--white); }
+  .closing-cta__image { min-height: 100%; overflow: hidden; }
+  .closing-cta__image img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 1.2s var(--ease); }
+  .closing-cta:hover .closing-cta__image img { transform: scale(1.025); }
+  .closing-cta__content { align-self: center; padding: clamp(3rem, 8vw, 8rem); }
+  .closing-cta__content h2 { max-width: 760px; }
+  .closing-cta__content p { margin: 1.5rem 0 2.25rem; color: rgba(255,255,255,.67); font-size: 1.05rem; }
+  .closing-cta__actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+  @media (max-width: 900px) { .closing-cta { grid-template-columns: 1fr; } .closing-cta__image { aspect-ratio: 16 / 10; } }
 </style>

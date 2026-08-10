@@ -1,256 +1,53 @@
 ---
-const currentYear = new Date().getFullYear();
-
-const services = [
-  { label: 'Доставка на Материали', href: '/uslugi/dostavka-na-materiali' },
-  { label: 'Земекопни Работи', href: '/uslugi/zemekopni-raboti' },
-  { label: 'Транспортни услуги', href: '/uslugi/transport-i-logistika' },
-  { label: 'Селскостопански Услуги', href: '/uslugi/selskostopanski-uslugi' },
-];
-
-const quickLinks = [
-  { label: 'Начало', href: '/' },
-  { label: 'За Нас', href: '/za-nas' },
-  { label: 'Услуги', href: '/uslugi' },
-  { label: 'Техника', href: '/tehnika' },
-  { label: 'Контакти', href: '/kontakti' },
-];
+import { contact, services } from '../data/site';
+const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <!-- Company Info -->
-      <div class="footer-col">
-        <div class="footer-logo">
-          <span class="logo-name">БРЕЖАН</span>
-          <span class="logo-accent">ТРАНС</span>
-        </div>
-        <p class="footer-description">
-          Транспортни, земекопни и логистични услуги в Благоевград, София и региона.
-        </p>
-        <div class="footer-social">
-          <a href="https://www.facebook.com/brezhantrans" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Services -->
-      <div class="footer-col">
-        <h4 class="footer-heading">Услуги</h4>
-        <ul class="footer-links">
-          {services.map(item => (
-            <li><a href={item.href}>{item.label}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Quick Links -->
-      <div class="footer-col">
-        <h4 class="footer-heading">Бързи Връзки</h4>
-        <ul class="footer-links">
-          {quickLinks.map(item => (
-            <li><a href={item.href}>{item.label}</a></li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Contact -->
-      <div class="footer-col">
-        <h4 class="footer-heading">Контакти</h4>
-        <ul class="footer-contact">
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            <a href="tel:+359886411157">0886 411 157</a>
-          </li>
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="2" y="4" width="20" height="16" rx="2"/>
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-            </svg>
-            <a href="mailto:Brezhan.eood@gmail.com">Brezhan.eood@gmail.com</a>
-          </li>
-          <li>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
-            <span>Благоевград, България</span>
-          </li>
-        </ul>
-      </div>
+<footer class="footer" data-testid="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <img src="/images/Logo/BrezhanLogo-removebg-preview.png" alt="Брежан Транс" width="420" height="113" loading="lazy" />
+      <p data-testid="footer-positioning">Земекопни работи, инертни материали и транспорт със собствена техника.</p>
+      <span class="technical">BLAGOEVGRAD / BG</span>
     </div>
-
-    <!-- Footer Bottom -->
-    <div class="footer-bottom">
-      <p>&copy; {currentYear} Брежан Транс ЕООД. Всички права запазени.</p>
+    <div>
+      <h2>Услуги</h2>
+      {services.map((service) => <a href={service.href} data-testid={`footer-service-${service.slug}-link`}>{service.title}</a>)}
+    </div>
+    <div>
+      <h2>Компания</h2>
+      <a href="/za-nas" data-testid="footer-about-link">За нас</a>
+      <a href="/tehnika" data-testid="footer-machinery-link">Техника</a>
+      <a href="/proekti" data-testid="footer-projects-link">Проекти</a>
+      <a href="/kontakti" data-testid="footer-contact-link">Контакти</a>
+    </div>
+    <div class="footer-contact">
+      <h2>Обсъдете обекта</h2>
+      <a class="footer-phone" href={contact.phoneHref} data-testid="footer-phone-link">{contact.phone}</a>
+      <a href={contact.emailHref} data-testid="footer-email-link">{contact.email}</a>
+      <span data-testid="footer-location">{contact.location}</span>
+      <a href={contact.facebook} target="_blank" rel="noopener noreferrer" data-testid="footer-facebook-link">Facebook ↗</a>
     </div>
   </div>
+  <div class="container footer-bottom">
+    <span>© {year} Брежан Транс ЕООД</span>
+    <a href="/poveritelnost" data-testid="footer-privacy-link">Поверителност</a>
+  </div>
+  <div class="wordmark" aria-hidden="true">БРЕЖАН ТРАНС</div>
 </footer>
 
 <style>
-  .footer {
-    background: var(--color-black);
-    padding: 5rem 0 0;
-    border-top: 3px solid var(--color-primary);
-  }
-
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
-    gap: 3rem;
-  }
-
-  .footer-logo {
-    display: flex;
-    align-items: baseline;
-    gap: 0.4rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .footer-logo .logo-name {
-    font-family: var(--font-heading);
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: var(--color-white);
-    letter-spacing: 2px;
-  }
-
-  .footer-logo .logo-accent {
-    font-family: var(--font-heading);
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: var(--color-primary);
-    letter-spacing: 2px;
-  }
-
-  .footer-description {
-    color: var(--color-text-muted);
-    font-size: 0.9rem;
-    line-height: 1.8;
-    margin-bottom: 1.5rem;
-  }
-
-  .footer-social {
-    display: flex;
-    gap: 1rem;
-  }
-
-  .footer-social a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    background: var(--color-dark-lighter);
-    color: var(--color-text-muted);
-    transition: all var(--transition-normal);
-  }
-
-  .footer-social a:hover {
-    background: var(--color-primary);
-    color: var(--color-black);
-  }
-
-  .footer-heading {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--color-white);
-    margin-bottom: 1.5rem;
-    position: relative;
-    padding-bottom: 0.75rem;
-  }
-
-  .footer-heading::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 30px;
-    height: 2px;
-    background: var(--color-primary);
-  }
-
-  .footer-links li {
-    margin-bottom: 0.75rem;
-  }
-
-  .footer-links a {
-    color: var(--color-text-muted);
-    font-size: 0.9rem;
-    transition: all var(--transition-fast);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .footer-links a::before {
-    content: '»';
-    color: var(--color-primary);
-    font-weight: 700;
-    transition: transform var(--transition-fast);
-  }
-
-  .footer-links a:hover {
-    color: var(--color-primary);
-    transform: translateX(5px);
-  }
-
-  .footer-contact li {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-    color: var(--color-text-muted);
-    font-size: 0.9rem;
-  }
-
-  .footer-contact svg {
-    flex-shrink: 0;
-    color: var(--color-primary);
-  }
-
-  .footer-contact a {
-    color: var(--color-text-muted);
-    transition: color var(--transition-fast);
-  }
-
-  .footer-contact a:hover {
-    color: var(--color-primary);
-  }
-
-  .footer-bottom {
-    margin-top: 3rem;
-    padding: 1.5rem 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    text-align: center;
-  }
-
-  .footer-bottom p {
-    color: var(--color-text-muted);
-    font-size: 0.85rem;
-    margin: 0;
-  }
-
-  @media (max-width: 1024px) {
-    .footer-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    .footer {
-      padding: 3rem 0 0;
-    }
-  }
+  .footer { position: relative; overflow: hidden; padding: clamp(5rem, 9vw, 8rem) 0 1.5rem; background: #10110e; color: var(--white); }
+  .footer-top { position: relative; z-index: 1; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.25fr; gap: clamp(2rem, 5vw, 5rem); padding-bottom: 5rem; }
+  .footer-brand img { width: min(260px, 100%); padding: .8rem; background: var(--paper); }
+  .footer-brand p { margin: 1.5rem 0; color: rgba(255,255,255,.62); }
+  .footer-brand .technical { color: var(--brand); }
+  .footer h2 { margin-bottom: 1.4rem; color: var(--brand); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+  .footer-top > div:not(.footer-brand) a, .footer-contact span { display: block; width: fit-content; padding: .42rem 0; color: rgba(255,255,255,.67); transition: color .2s ease, transform .25s var(--ease); }
+  .footer-top a:hover { color: var(--white) !important; transform: translateX(4px); }
+  .footer-contact .footer-phone { color: var(--white) !important; font-family: var(--font-heading); font-size: clamp(1.35rem, 2.4vw, 2.2rem); font-weight: 800; }
+  .footer-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line-light); color: rgba(255,255,255,.5); font-size: .78rem; }
+  .wordmark { position: absolute; right: -1vw; bottom: -2vw; color: rgba(255,255,255,.025); font-family: var(--font-heading); font-size: clamp(5rem, 15vw, 14rem); font-weight: 900; line-height: .7; white-space: nowrap; }
+  @media (max-width: 950px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; gap: .5rem; } }
 </style>

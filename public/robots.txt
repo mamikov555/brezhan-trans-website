@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brezhanstrans.netlify.app/sitemap.xml
+Sitemap: https://brezhanstrans.netlify.app/sitemap-index.xml

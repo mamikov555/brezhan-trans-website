@@ -1,0 +1,53 @@
+---
+import { machines } from '../data/site';
+const limit = Astro.props.limit as number | undefined;
+const visibleMachines = limit ? machines.slice(0, limit) : machines;
+---
+
+<section class="section section-dark machine-section" data-testid="machine-showcase-section">
+  <div class="container machine-heading reveal">
+    <div class="section-heading">
+      <span class="eyebrow">Собствен машинен парк</span>
+      <h2 data-testid="machine-showcase-title">Техниката <span class="accent">зад работата.</span></h2>
+      <p>От мини багер за тесен достъп до тежки изкопи и самосвали за материал и земни маси.</p>
+    </div>
+    <a class="text-link" href="/tehnika" data-testid="machine-showcase-all-link">Цялата техника</a>
+  </div>
+  <div class="machine-track" data-testid="machine-horizontal-gallery">
+    {visibleMachines.map((machine) => (
+      <article class="machine-panel reveal" data-testid={`machine-${machine.number}`}>
+        <div class="machine-panel__image">
+          <img src={machine.image} alt={machine.name} loading="lazy" width="1100" height="760" />
+          <span>{machine.number}</span>
+        </div>
+        <div class="machine-panel__content">
+          <span class="technical">{machine.metric}</span>
+          <h3>{machine.name}</h3>
+          <p>{machine.description}</p>
+          <div>{machine.tags.map((tag) => <span>{tag}</span>)}</div>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .machine-section { overflow: hidden; }
+  .machine-heading { display: flex; justify-content: space-between; gap: 2rem; align-items: end; }
+  .machine-heading .section-heading { margin-bottom: 4rem; }
+  .machine-heading .text-link { margin-bottom: 4rem; color: var(--brand); white-space: nowrap; }
+  .machine-track { display: flex; gap: 1.2rem; width: min(100%, 1700px); margin-left: max(var(--pad), calc((100vw - var(--container)) / 2)); padding-right: var(--pad); padding-bottom: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--brand) rgba(255,255,255,.1); }
+  .machine-panel { flex: 0 0 min(72vw, 850px); display: grid; grid-template-columns: 1.2fr .8fr; min-height: 520px; background: var(--ink-2); scroll-snap-align: start; }
+  .machine-panel__image { position: relative; overflow: hidden; }
+  .machine-panel__image img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+  .machine-panel:hover img { transform: scale(1.035); }
+  .machine-panel__image > span { position: absolute; top: 1rem; left: 1rem; color: var(--brand); font-family: var(--font-heading); font-size: clamp(3rem, 7vw, 7rem); font-weight: 900; line-height: 1; mix-blend-mode: screen; }
+  .machine-panel__content { align-self: end; padding: clamp(1.5rem, 4vw, 3rem); }
+  .machine-panel__content .technical { color: var(--brand); }
+  .machine-panel__content h3 { margin: 1rem 0; }
+  .machine-panel__content p { color: rgba(255,255,255,.62); }
+  .machine-panel__content > div { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.5rem; }
+  .machine-panel__content > div span { padding: .35rem .55rem; border: 1px solid var(--line-light); color: rgba(255,255,255,.72); font-size: .72rem; }
+  @media (max-width: 900px) { .machine-panel { flex-basis: 86vw; grid-template-columns: 1fr; } .machine-panel__image { aspect-ratio: 16 / 10; } }
+  @media (max-width: 600px) { .machine-heading { display: block; } .machine-heading .text-link { display: none; } .machine-panel { min-height: 0; } }
+</style>

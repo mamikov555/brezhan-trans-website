@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import CTASection from '../../components/CTASection.astro';
+---
+
+<BaseLayout title="Проекти | Реални обекти на Брежан Транс" description="Реални земекопни, транспортни и материални доставки на Брежан Транс в Благоевград и региона." image="/images/Services/Izkop-1.jpg">
+  <PageHero eyebrow="Проекти" title="Реална техника. Реална работа." intro="Обекти, доставки и терени, изпълнени със собствена техника и транспорт." image="/images/Services/Izkop-1.jpg" />
+  <ProjectGrid showFilters={true} />
+  <CTASection image="/images/Equipment/SamosvaliScania.jpg" title="Вашият обект може да започне с едно описание." button="Изпратете запитване" />
+</BaseLayout>

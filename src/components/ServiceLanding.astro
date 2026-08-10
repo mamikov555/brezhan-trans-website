@@ -1,0 +1,85 @@
+---
+import PageHero from './PageHero.astro';
+import FAQ from './FAQ.astro';
+import CTASection from './CTASection.astro';
+import { projects, faqs } from '../data/site';
+const { service, slug } = Astro.props as { service: any; slug: string };
+const relatedProject = projects.find((project) => project.serviceHref.endsWith(slug));
+const serviceFaqs = faqs.slice(1, 6);
+---
+
+<PageHero eyebrow={service.eyebrow} title={service.title} intro={service.intro} image={service.hero} parent={{ label: 'Услуги', href: '/uslugi' }} />
+
+<section class="section service-detail" data-testid="service-detail-section">
+  <div class="container service-detail__grid">
+    <div class="section-heading reveal">
+      <span class="eyebrow">Какво включва</span>
+      <h2 data-testid="service-detail-title">Конкретна работа. <span class="accent">Ясна организация.</span></h2>
+      <p>{service.intro}</p>
+    </div>
+    <div class="service-capabilities reveal">
+      {service.items.map((item: string[], index: number) => (
+        <article data-testid={`service-capability-${index + 1}`}>
+          <span>0{index + 1}</span><div><h3>{item[0]}</h3><p>{item[1]}</p></div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section service-operation section-dark" data-testid="service-operation-section">
+  <div class="container operation-grid">
+    <div class="operation-image reveal"><img src={service.hero} alt={service.eyebrow} loading="lazy" width="1100" height="900" /></div>
+    <div class="operation-content reveal">
+      <span class="eyebrow">Организация на обекта</span>
+      <h2>От заявката <span class="accent">до изпълнението.</span></h2>
+      <ol>{service.process.map((step: string, index: number) => <li data-testid={`service-process-step-${index + 1}`}><span>0{index + 1}</span>{step}</li>)}</ol>
+      <div class="equipment-line">
+        <span class="technical">Подходяща техника</span>
+        {service.equipment.map((item: string) => <span>{item}</span>)}
+      </div>
+      <a class="btn btn-primary" href="/kontakti#zapitvane" data-testid="service-operation-quote-link">{service.cta}</a>
+    </div>
+  </div>
+</section>
+
+{relatedProject && (
+  <section class="section related-project" data-testid="service-related-project">
+    <div class="container related-grid">
+      <a class="related-image reveal" href={`/proekti/${relatedProject.slug}`} data-testid="service-related-project-image-link"><img src={relatedProject.image} alt={relatedProject.title} loading="lazy" width="1200" height="800" /></a>
+      <div class="related-content reveal">
+        <span class="eyebrow">Реален обект / {relatedProject.location}</span>
+        <h2>{relatedProject.title}</h2>
+        <p>{relatedProject.summary}</p>
+        <a class="text-link" href={`/proekti/${relatedProject.slug}`} data-testid="service-related-project-link">Вижте обекта</a>
+      </div>
+    </div>
+  </section>
+)}
+
+<FAQ faqs={serviceFaqs} title="Преди да изпратите запитване." />
+<CTASection image={service.hero} button={service.cta} />
+
+<style>
+  .service-detail__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 8vw, 8rem); }
+  .service-detail__grid .section-heading { position: sticky; top: 8rem; align-self: start; }
+  .service-capabilities { border-top: 1px solid var(--line); }
+  .service-capabilities article { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+  .service-capabilities article > span { color: var(--brand-deep); font-family: var(--font-heading); font-size: .72rem; font-weight: 800; }
+  .service-capabilities h3 { margin-bottom: .55rem; }
+  .service-capabilities p { margin: 0; color: var(--muted); }
+  .operation-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(3rem, 7vw, 7rem); align-items: center; }
+  .operation-image img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .operation-content ol { margin: 2rem 0; border-top: 1px solid var(--line-light); }
+  .operation-content li { display: grid; grid-template-columns: 3rem 1fr; padding: 1rem 0; border-bottom: 1px solid var(--line-light); font-family: var(--font-heading); font-weight: 700; }
+  .operation-content li span { color: var(--brand); font-size: .7rem; }
+  .equipment-line { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+  .equipment-line .technical { width: 100%; margin-bottom: .4rem; color: var(--brand); }
+  .equipment-line > span:not(.technical) { padding: .4rem .6rem; border: 1px solid var(--line-light); color: rgba(255,255,255,.7); font-size: .74rem; }
+  .related-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(3rem, 7vw, 7rem); align-items: center; }
+  .related-image { overflow: hidden; }
+  .related-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .7s var(--ease); }
+  .related-image:hover img { transform: scale(1.035); }
+  .related-content p { color: var(--muted); }
+  @media (max-width: 850px) { .service-detail__grid, .operation-grid, .related-grid { grid-template-columns: 1fr; } .service-detail__grid .section-heading { position: static; } .operation-image img { aspect-ratio: 16 / 10; } }
+</style>

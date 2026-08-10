@@ -1,348 +1,59 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import FAQ from '../components/FAQ.astro';
+import { contact } from '../data/site';
 ---
 
-<BaseLayout
-  title="Контакти | Брежан Транс ЕООД Благоевград ☎ 0886 411 157"
-  description="Свържете се с Брежан Транс ЕООД — транспортни и земекопни услуги в Благоевград и София. Телефон: 0886 411 157, Имейл: Brezhan.eood@gmail.com"
-  ogTitle="Контакти | Брежан Транс ЕООД Благоевград"
-  ogDescription="Телефон: 0886 411 157. Транспортни и земекопни услуги в Благоевград и София."
->
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://brezhanstrans.netlify.app/" },
-      { "@type": "ListItem", "position": 2, "name": "Контакти", "item": "https://brezhanstrans.netlify.app/kontakti" }
-    ]
-  })} />
-
-  <!-- Page Hero -->
-  <section class="page-hero">
-    <div class="page-hero-bg"></div>
-    <div class="container page-hero-content">
-      <span class="section-label">Свържете Се С Нас</span>
-      <h1 class="page-hero-title">
-        <em>Контакти</em>
-      </h1>
-      <div class="gold-line"></div>
-    </div>
-  </section>
-
-  <!-- Contact Section -->
-  <section class="section">
+<BaseLayout title="Контакти и оферта | Брежан Транс" description="Опишете обекта и поискайте оферта за земекопни работи, инертни материали, транспорт или селскостопанска доставка. Телефон 0886 411 157." image="/images/HeroSection/hero-bg-3.jpg">
+  <PageHero eyebrow="Контакти" title="Кажете ни какво трябва да се направи." intro="Изпратете местоположение и кратко описание или се обадете директно." image="/images/HeroSection/hero-bg-3.jpg" />
+  <section class="section contact-section" id="zapitvane" data-testid="contact-quote-section">
     <div class="container contact-grid">
-
-      <!-- Contact Info -->
-      <div class="contact-info fade-in-left">
-        <h2>Свържете Се С Нас</h2>
-        <div class="gold-line"></div>
-        <p>Готови сме да ви помогнем с вашия следващ проект. Свържете се с нас за консултация и информация.</p>
-
-        <div class="contact-items">
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
-              </svg>
-            </div>
-            <div>
-              <h4>Телефон</h4>
-              <a href="tel:+359886411157">0886 411 157</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-              </svg>
-            </div>
-            <div>
-              <h4>Имейл</h4>
-              <a href="mailto:Brezhan.eood@gmail.com">Brezhan.eood@gmail.com</a>
-            </div>
-          </div>
-
-          <div class="contact-item">
-            <div class="contact-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-            </div>
-            <div>
-              <h4>Адрес</h4>
-              <span>Благоевград, България</span>
-            </div>
-          </div>
-
+      <aside class="contact-info reveal">
+        <span class="eyebrow">Директен контакт</span>
+        <h2 data-testid="contact-title">Обектът започва <span class="accent">с кратък разговор.</span></h2>
+        <p>Най-полезната информация е местоположението, какво трябва да се направи и има ли особености при достъпа.</p>
+        <div class="contact-lines">
+          <div><span>Телефон</span><a href={contact.phoneHref} data-testid="contact-phone-link">{contact.phone}</a></div>
+          <div><span>Имейл</span><a href={contact.emailHref} data-testid="contact-email-link">{contact.email}</a></div>
+          <div><span>База</span><strong data-testid="contact-location">{contact.location}</strong></div>
+          <div><span>Обслужване</span><strong data-testid="contact-service-area">Благоевград и Югозападна България според услугата</strong></div>
         </div>
-
-        <div class="contact-social">
-          <a href="https://facebook.com/brezhantrans" target="_blank" rel="noopener noreferrer" class="social-link">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
-            </svg>
-            Facebook
-          </a>
-        </div>
-      </div>
-
-      <!-- Contact Form -->
-      <div class="contact-form-wrapper fade-in-right">
-        <form class="contact-form" id="contactForm">
-          <h3>Изпратете Запитване</h3>
-          <div class="form-group">
-            <label for="name">Вашето Име *</label>
-            <input type="text" id="name" name="name" required placeholder="Иван Иванов" />
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Имейл *</label>
-              <input type="email" id="email" name="email" required placeholder="ivan@example.com" />
-            </div>
-            <div class="form-group">
-              <label for="phone">Телефон *</label>
-              <input type="tel" id="phone" name="phone" required placeholder="0888 123 456" />
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="service">Услуга</label>
-            <select id="service" name="service">
-              <option value="">Изберете услуга</option>
-              <option value="materials">Доставка на Материали</option>
-              <option value="excavation">Земекопни Работи</option>
-              <option value="transport">Транспортни услуги</option>
-              <option value="agriculture">Селскостопански Услуги</option>
-              <option value="other">Друго</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="message">Съобщение *</label>
-            <textarea id="message" name="message" rows="5" required placeholder="Опишете вашия проект или запитване..."></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary form-submit">
-            Изпратете Запитване <span class="chevron-icon">»</span>
-          </button>
-        </form>
-      </div>
+        <a class="text-link" href={contact.facebook} target="_blank" rel="noopener noreferrer" data-testid="contact-facebook-link">Facebook</a>
+      </aside>
+      <div class="reveal"><QuoteForm /></div>
     </div>
   </section>
-
+  <section class="contact-map" data-testid="contact-area-visual">
+    <div class="container">
+      <span class="technical">BLAGOEVGRAD / 42.0107° N / 23.0945° E</span>
+      <h2>Базирани в Благоевград.<br/><span>Работим според обекта.</span></h2>
+      <p>За по-отдалечена локация изпратете запитване, за да проверим възможността за доставка или работа.</p>
+    </div>
+  </section>
+  <FAQ title="Какво да изпратите за точна оферта." />
 </BaseLayout>
 
 <style>
-  .page-hero {
-    position: relative;
-    padding: 10rem 0 5rem;
-    overflow: hidden;
-  }
-
-  .page-hero-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background:
-      linear-gradient(rgba(26, 26, 26, 0.55), rgba(26, 26, 26, 0.55)),
-      url('/images/HeroSection/hero-bg-2.jpg') center/cover no-repeat;
-    background-color: var(--color-dark);
-  }
-
-  .page-hero-content {
-    position: relative;
-    z-index: 1;
-  }
-
-  .page-hero-title {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    text-transform: uppercase;
-  }
-
-  .page-hero-title em {
-    font-style: italic;
-    -webkit-text-stroke: 1px var(--color-white);
-    color: transparent;
-  }
-
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-  }
-
-  .contact-info h2 {
-    font-size: 2rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .contact-info > p {
-    color: var(--color-text-muted);
-    line-height: 1.8;
-    margin-bottom: 2rem;
-  }
-
-  .contact-items {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .contact-item {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-  }
-
-  .contact-icon {
-    width: 50px;
-    height: 50px;
-    background: var(--color-primary-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    color: var(--color-primary);
-  }
-
-  .contact-item h4 {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--color-white);
-    margin-bottom: 0.2rem;
-  }
-
-  .contact-item a,
-  .contact-item span {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    transition: color var(--transition-fast);
-  }
-
-  .contact-item a:hover {
-    color: var(--color-primary);
-  }
-
-  .contact-social {
-    margin-top: 2rem;
-  }
-
-  .social-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    background: var(--color-dark-lighter);
-    color: var(--color-text);
-    font-size: 0.9rem;
-    font-weight: 600;
-    transition: all var(--transition-normal);
-  }
-
-  .social-link:hover {
-    background: #1877f2;
-    color: var(--color-white);
-  }
-
-  .contact-form-wrapper {
-    background: var(--color-dark-lighter);
-    padding: 2.5rem;
-  }
-
-  .contact-form h3 {
-    font-size: 1.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .form-group {
-    margin-bottom: 1.25rem;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  label {
-    display: block;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--color-text);
-    margin-bottom: 0.5rem;
-    font-family: var(--font-heading);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  input,
-  select,
-  textarea {
-    width: 100%;
-    padding: 0.875rem 1rem;
-    background: var(--color-dark);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: var(--color-white);
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    transition: border-color var(--transition-fast);
-  }
-
-  input::placeholder,
-  textarea::placeholder {
-    color: var(--color-text-muted);
-  }
-
-  input:focus,
-  select:focus,
-  textarea:focus {
-    outline: none;
-    border-color: var(--color-primary);
-  }
-
-  select {
-    cursor: pointer;
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 1rem center;
-  }
-
-  select option {
-    background: var(--color-dark);
-    color: var(--color-white);
-  }
-
-  textarea {
-    resize: vertical;
-    min-height: 120px;
-  }
-
-  .form-submit {
-    width: 100%;
-    justify-content: center;
-    margin-top: 0.5rem;
-  }
-
-  @media (max-width: 768px) {
-    .contact-grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    .form-row {
-      grid-template-columns: 1fr;
-    }
-
-    .page-hero {
-      padding: 8rem 0 3rem;
-    }
-
-    .contact-form-wrapper {
-      padding: 1.5rem;
-    }
-  }
+  .contact-section { background: var(--paper-2); }
+  .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
+  .contact-info { position: sticky; top: 8rem; }
+  .contact-info > p { color: var(--muted); }
+  .contact-lines { margin: 2rem 0; border-top: 1px solid var(--line); }
+  .contact-lines > div { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .contact-lines span, .contact-lines a, .contact-lines strong { display: block; }
+  .contact-lines span { color: var(--brand-deep); font-family: var(--font-heading); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .contact-lines a, .contact-lines strong { margin-top: .35rem; font-family: var(--font-heading); font-size: 1.08rem; }
+  .contact-lines a:hover { color: var(--brand-deep); }
+  .contact-map { position: relative; min-height: 520px; display: flex; align-items: center; overflow: hidden; padding: 6rem 0; background: var(--ink); color: var(--white); }
+  .contact-map::before, .contact-map::after { content: ''; position: absolute; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; }
+  .contact-map::before { width: 700px; height: 700px; right: -150px; top: -300px; }
+  .contact-map::after { width: 400px; height: 400px; right: 100px; bottom: -220px; }
+  .contact-map .container { position: relative; z-index: 1; }
+  .contact-map .technical { color: var(--brand); }
+  .contact-map h2 { max-width: 900px; margin: 1.5rem 0; }
+  .contact-map h2 span { color: var(--brand); }
+  .contact-map p { color: rgba(255,255,255,.65); }
+  @media (max-width: 850px) { .contact-grid { grid-template-columns: 1fr; } .contact-info { position: static; } }
 </style>

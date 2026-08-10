@@ -1,310 +1,41 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import MachineShowcase from '../components/MachineShowcase.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
 import CTASection from '../components/CTASection.astro';
-
-const equipment = [
-  {
-    name: 'Ротационен Колесен Багер – 17 тона',
-    description: 'Ротационен колесен багер 17 тона за изкопи, насипи и земни работи. Подходящ за работа в планински и хълмист терен.',
-    image: '/images/Services/ButaneSgradi-3.jpg',
-    specs: ['17 тона работна маса', 'Изкопи и насипи', 'Планински терен'],
-  },
-  {
-    name: 'Самосвали Scania',
-    description: 'Тристранни самосвали Scania с 15-кубикови кошове и тежкотоварни MAN камиони за транспорт на инертни материали и отпадъци.',
-    image: '/images/Equipment/SamosvaliScania.jpg',
-    specs: ['15-кубикови тристранни', 'Scania и MAN флот', 'Транспорт и извозване'],
-  },
-  {
-    name: 'Bobcat 873',
-    description: 'Мини челен товарач Bobcat 873 за натоварване от място в самосвали, товарене, разтоварване и работа в ограничени пространства.',
-    image: '/images/Equipment/bobcat873.jpg',
-    specs: ['Натоварване в самосвали', 'Компактна техника', '15-кубикови кошове'],
-  },
-  {
-    name: 'Мини Багер – 2.5 тона',
-    description: 'Мини багер 2.5 тона за канали, водопровод, канализация и работа в ограничени пространства.',
-    image: '/images/Services/Izkop-2.jpg',
-    specs: ['2.5 тона', 'Канали за комуникации', 'Компактни размери'],
-  },
-  {
-    name: 'Комбинирани Багери',
-    description: 'Универсални комбинирани багери за полагане на материали, изкопни и товарни операции.',
-    image: '/images/Services/Izkop-3.jpg',
-    specs: ['Полагане на материали', 'Изкопи и товарене', 'Многофункционални'],
-  },
-  {
-    name: 'Бордови и Самосвални Бусове',
-    description: 'Леки бордови и самосвални бусове до 3.5т за транспорт в градски условия и по-малки обекти.',
-    image: '/images/Services/IzvozNaMateriali-1.jpg',
-    specs: ['До 3.5 тона', 'Градски транспорт', 'Малки обекти'],
-  },
-];
 ---
 
-<BaseLayout
-  title="Нашата Техника | Камиони, Багери и Земекопна Техника | Брежан Транс"
-  description="Разгледайте техниката на Брежан Транс ЕООД — камиони, багери, фадроми за транспорт и земекопни работи в Благоевград и София."
-  ogTitle="Нашата Техника | Брежан Транс ЕООД"
-  ogDescription="Камиони, багери, фадроми за транспорт и земекопни работи в Благоевград и София."
->
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://brezhanstrans.netlify.app/" },
-      { "@type": "ListItem", "position": 2, "name": "Техника", "item": "https://brezhanstrans.netlify.app/tehnika" }
-    ]
-  })} />
-
-  <!-- Page Hero -->
-  <section class="page-hero">
-    <div class="page-hero-bg"></div>
-    <div class="container page-hero-content">
-      <span class="section-label">Нашата Техника</span>
-      <h1 class="page-hero-title">
-        <em>Машинен</em> <strong>Парк</strong>
-      </h1>
-      <div class="gold-line"></div>
-    </div>
-  </section>
-
-  <!-- Equipment Grid -->
-  <section class="section">
-    <div class="container">
-      <div class="equipment-intro fade-in">
-        <p>Разполагаме с модерен машинен парк: ротационен колесен багер 17 тона, мини багер 2.5т, комбинирани багери, Bobcat 873 товарач, тристранни самосвали Scania с 15-кубикови кошове, бордови и самосвални бусове до 3.5т и MAN тежкотоварни камиони. Техника, която ни позволява да изпълняваме проекти от всякакъв мащаб.</p>
+<BaseLayout title="Техника | Багери, Bobcat и самосвали | Брежан Транс" description="Собствена техника за различни обекти: 17-тонен колесен багер, мини багер 2.5 t, Bobcat 873, самосвали Scania, MAN и комбинирани багери." image="/images/Equipment/SamosvaliScania.jpg">
+  <PageHero eyebrow="Техника" title="Собствена техника за различни типове обекти." intro="Машината се избира според достъпа, терена, материала и обема работа." image="/images/Equipment/SamosvaliScania.jpg" />
+  <MachineShowcase />
+  <section class="section machine-choice" data-testid="machine-choice-section">
+    <div class="container choice-grid">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Избор на машина</span>
+        <h2 data-testid="machine-choice-title">Не е нужно да знаете <span class="accent">коя техника ви трябва.</span></h2>
+        <p>Опишете работата и достъпа до обекта. Ние ще уточним машината и транспорта.</p>
       </div>
-
-      <div class="equipment-grid">
-        {equipment.map((item, index) => (
-          <div class={`equipment-card fade-in`} style={`transition-delay: ${index * 0.1}s`}>
-            <div class="equipment-content">
-              <div class="equipment-content-inner">
-                <h3 class="equipment-title">{item.name}</h3>
-                <p class="equipment-description">{item.description}</p>
-                <div class="equipment-specs-block">
-                  <span class="equipment-specs-label">Характеристики</span>
-                  <ul class="equipment-specs">
-                    {item.specs.map((spec) => (
-                      <li>
-                        <span class="spec-dot"></span>
-                        {spec}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div class="equipment-image">
-              <img src={item.image} alt={item.name} loading="lazy" />
-            </div>
-          </div>
-        ))}
+      <div class="choice-list reveal">
+        <article data-testid="machine-choice-heavy"><span>HEAVY</span><h3>Тежък изкоп и голям терен</h3><p>17-тонен колесен багер и самосвали за извозване или насип.</p></article>
+        <article data-testid="machine-choice-tight"><span>COMPACT</span><h3>Тесен достъп и комуникации</h3><p>Мини багер 2.5 t за канали, ВиК, електрически трасета и малки обекти.</p></article>
+        <article data-testid="machine-choice-loading"><span>LOADING</span><h3>Товарене и разстилане</h3><p>Bobcat 873 или комбиниран багер според материала и пространството.</p></article>
+        <article data-testid="machine-choice-transport"><span>TRANSPORT</span><h3>Материал и земни маси</h3><p>Самосвали, MAN и по-малки автомобили според количеството и достъпа.</p></article>
       </div>
     </div>
   </section>
-
-  <CTASection image="/images/Equipment/SamosvaliScania.jpg" />
+  <ProjectGrid limit={3} />
+  <CTASection image="/images/Services/Izkop-1.jpg" title="Опишете работата. Ще уточним правилната машина." button="Заявете техника" />
 </BaseLayout>
 
 <style>
-  .page-hero {
-    position: relative;
-    padding: 10rem 0 5rem;
-    overflow: hidden;
-  }
-
-  .page-hero-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background:
-      linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)),
-      url('/images/Equipment/SamosvaliScania.jpg') center/cover no-repeat;
-    background-color: var(--color-dark);
-  }
-
-  .page-hero-content {
-    position: relative;
-    z-index: 1;
-  }
-
-  .page-hero-title {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    text-transform: uppercase;
-  }
-
-  .page-hero-title em {
-    font-style: italic;
-    -webkit-text-stroke: 1px var(--color-white);
-    color: transparent;
-  }
-
-  .page-hero-title strong {
-    color: var(--color-primary);
-  }
-
-  .equipment-intro {
-    max-width: 700px;
-    margin-bottom: 3rem;
-  }
-
-  .equipment-intro p {
-    color: var(--color-text-muted);
-    font-size: 1.05rem;
-    line-height: 1.8;
-  }
-
-  .equipment-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .equipment-card {
-    background: var(--color-dark-lighter);
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1fr 1.4fr;
-    transition: all var(--transition-normal);
-    align-items: stretch;
-  }
-
-  .equipment-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-hover);
-  }
-
-  .equipment-image {
-    width: 100%;
-    height: 420px;
-    min-height: 420px;
-    overflow: hidden;
-  }
-
-  .equipment-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transition: transform var(--transition-slow);
-  }
-
-  .equipment-card:hover .equipment-image img {
-    transform: scale(1.05);
-  }
-
-  .equipment-content {
-    padding: 2.5rem 3rem;
-    min-height: 420px;
-    display: flex;
-    align-items: center;
-  }
-
-  .equipment-content-inner {
-    width: 100%;
-    max-width: 420px;
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .equipment-title {
-    font-size: clamp(1.35rem, 2vw, 1.75rem);
-    font-weight: 700;
-    margin: 0;
-    color: var(--color-primary);
-    line-height: 1.3;
-  }
-
-  .equipment-description {
-    font-size: clamp(1rem, 1.2vw, 1.1rem);
-    color: var(--color-text-muted);
-    line-height: 1.75;
-    margin: 0;
-  }
-
-  .equipment-specs-block {
-    padding-top: 1.25rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .equipment-specs-label {
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-primary);
-    margin-bottom: 0.75rem;
-  }
-
-  .equipment-specs {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .equipment-specs li {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
-    color: var(--color-text);
-  }
-
-  .spec-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--color-primary);
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 768px) {
-    .equipment-card {
-      grid-template-columns: 1fr;
-    }
-
-    .equipment-content {
-      padding: 2rem;
-      min-height: 280px;
-    }
-
-    .equipment-content-inner {
-      max-width: 100%;
-      gap: 1.25rem;
-      margin-left: 0;
-    }
-
-    .equipment-title {
-      font-size: 1.35rem;
-    }
-
-    .equipment-description {
-      font-size: 1rem;
-    }
-
-    .equipment-specs-block {
-      padding-top: 1rem;
-    }
-
-    .equipment-specs li {
-      font-size: 0.95rem;
-    }
-
-    .equipment-image {
-      height: 280px;
-      min-height: 280px;
-    }
-
-    .page-hero {
-      padding: 8rem 0 3rem;
-    }
-  }
+  .machine-choice { background: var(--paper); }
+  .choice-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(3rem, 8vw, 8rem); }
+  .choice-grid .section-heading { position: sticky; top: 8rem; align-self: start; }
+  .choice-list { border-top: 1px solid var(--line); }
+  .choice-list article { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+  .choice-list article > span { color: var(--brand-deep); font-family: var(--font-heading); font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
+  .choice-list h3 { grid-column: 2; margin: -2rem 0 .5rem; }
+  .choice-list p { grid-column: 2; margin: 0; color: var(--muted); }
+  @media (max-width: 800px) { .choice-grid { grid-template-columns: 1fr; } .choice-grid .section-heading { position: static; } }
 </style>

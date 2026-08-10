@@ -1,98 +1,129 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import AboutSection from '../components/AboutSection.astro';
-import ServicesCarousel from '../components/ServicesCarousel.astro';
-import StatsSection from '../components/StatsSection.astro';
-import SuccessStories from '../components/SuccessStories.astro';
+import IntegratedWorkflow from '../components/IntegratedWorkflow.astro';
+import ServiceIndex from '../components/ServiceIndex.astro';
+import MachineShowcase from '../components/MachineShowcase.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import ProcessArea from '../components/ProcessArea.astro';
+import Reviews from '../components/Reviews.astro';
+import FAQ from '../components/FAQ.astro';
 import CTASection from '../components/CTASection.astro';
+import { contact } from '../data/site';
 ---
 
 <BaseLayout
-  title="Брежан Транс ЕООД | Транспортни и Земекопни Услуги Благоевград, София"
-  description="Брежан Транс ЕООД — транспортни, земекопни и логистични услуги в Благоевград и София от 2007 г. Доставка на инертни материали, изкопни дейности, селскостопански доставки. ☎ 0886 411 157"
-  keywords="транспортни услуги Благоевград, земекопни работи Благоевград, доставка инертни материали, изкопни дейности, транспортна фирма Благоевград, доставка чакъл, доставка пясък, транспортни услуги София"
+  title="Брежан Транс | Земекопни работи, материали и транспорт"
+  description="Земекопни работи, инертни материали и транспорт със собствена техника в Благоевград и Югозападна България. Телефон 0886 411 157."
   canonical="https://brezhanstrans.netlify.app/"
+  image="/images/HeroSection/hero-bg.jpg"
 >
-  <!-- LocalBusiness + WebSite + WebPage structured data -->
-  <!-- TODO: Confirm working hours with client -->
   <script type="application/ld+json" slot="head" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@graph": [
+    '@context': 'https://schema.org',
+    '@graph': [
       {
-        "@type": "LocalBusiness",
-        "@id": "https://brezhanstrans.netlify.app/#business",
-        "name": "Брежан Транс ЕООД",
-        "alternateName": "Brezhan Trans EOOD",
-        "description": "Транспортни, земекопни и логистични услуги в Благоевград, София и региона. Доставка на инертни материали, изкопни дейности, селскостопански доставки.",
-        "url": "https://brezhanstrans.netlify.app/",
-        "telephone": "+359886411157",
-        "email": "Brezhan.eood@gmail.com",
-        "foundingDate": "2007",
-        "image": "https://brezhanstrans.netlify.app/images/Logo/BrezhanLogo-removebg-preview.png",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://brezhanstrans.netlify.app/images/Logo/BrezhanLogo-removebg-preview.png"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Благоевград",
-          "addressRegion": "Благоевградска област",
-          "addressCountry": "BG"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 42.0107,
-          "longitude": 23.0945
-        },
-        "areaServed": [
-          { "@type": "City", "name": "Благоевград", "@id": "https://www.wikidata.org/wiki/Q7864" },
-          { "@type": "City", "name": "София", "@id": "https://www.wikidata.org/wiki/Q472" },
-          { "@type": "AdministrativeArea", "name": "Благоевградска област" },
-          { "@type": "AdministrativeArea", "name": "Софийска област" }
-        ],
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-            "opens": "07:00",
-            "closes": "18:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Saturday",
-            "opens": "08:00",
-            "closes": "14:00"
-          }
-        ],
-        "priceRange": "$$",
-        "sameAs": []
+        '@type': ['Organization', 'LocalBusiness'],
+        '@id': 'https://brezhanstrans.netlify.app/#business',
+        name: 'Брежан Транс ЕООД',
+        url: 'https://brezhanstrans.netlify.app/',
+        telephone: '+359886411157',
+        email: contact.email,
+        foundingDate: '2007',
+        logo: 'https://brezhanstrans.netlify.app/images/Logo/BrezhanLogo-removebg-preview.png',
+        address: { '@type': 'PostalAddress', addressLocality: 'Благоевград', addressCountry: 'BG' },
+        areaServed: ['Благоевград', 'Югозападна България'],
       },
       {
-        "@type": "WebSite",
-        "@id": "https://brezhanstrans.netlify.app/#website",
-        "url": "https://brezhanstrans.netlify.app/",
-        "name": "Брежан Транс ЕООД",
-        "description": "Транспортни, земекопни и логистични услуги в Благоевград и София",
-        "publisher": { "@id": "https://brezhanstrans.netlify.app/#business" },
-        "inLanguage": "bg"
+        '@type': 'WebSite',
+        '@id': 'https://brezhanstrans.netlify.app/#website',
+        url: 'https://brezhanstrans.netlify.app/',
+        name: 'Брежан Транс',
+        inLanguage: 'bg',
       },
-      {
-        "@type": "WebPage",
-        "@id": "https://brezhanstrans.netlify.app/#webpage",
-        "url": "https://brezhanstrans.netlify.app/",
-        "name": "Брежан Транс ЕООД | Транспортни и Земекопни Услуги Благоевград, София",
-        "isPartOf": { "@id": "https://brezhanstrans.netlify.app/#website" },
-        "about": { "@id": "https://brezhanstrans.netlify.app/#business" },
-        "inLanguage": "bg"
-      }
-    ]
+    ],
   })} />
 
-  <Hero />
-  <AboutSection />
-  <ServicesCarousel />
-  <StatsSection />
-  <SuccessStories />
-  <CTASection image="/images/HeroSection/hero-bg-2.jpg" />
+  <section class="home-hero" data-testid="homepage-hero">
+    <div class="home-hero__media"><img src="/images/HeroSection/hero-bg.jpg" alt="Багер и самосвали на Брежан Транс работят на терен" width="1600" height="1200" fetchpriority="high" /></div>
+    <div class="container home-hero__content">
+      <span class="eyebrow" data-testid="hero-location">Благоевград • Югозападна България</span>
+      <h1 data-testid="hero-title">От изкопа до доставката. <span>Със собствена техника.</span></h1>
+      <p data-testid="hero-description">Земекопни работи, инертни материали и транспорт за бизнес и частни обекти.</p>
+      <div class="home-hero__actions">
+        <a class="btn btn-primary" href="/kontakti#zapitvane" data-testid="hero-quote-link">Поискайте оферта</a>
+        <a class="btn btn-outline" href={contact.phoneHref} data-testid="hero-phone-link">{contact.phone}</a>
+      </div>
+    </div>
+    <div class="home-hero__rail technical" data-testid="hero-capability-rail">MATERIAL / LOADING / TRANSPORT / EXCAVATION / PLACEMENT</div>
+    <a class="home-hero__scroll" href="#doverie" aria-label="Към следващата секция" data-testid="hero-scroll-link">SCROLL <span>↓</span></a>
+  </section>
+
+  <section class="trust-strip" id="doverie" aria-label="Факти за Брежан Транс" data-testid="trust-strip">
+    <div class="container">
+      <div data-testid="trust-fact-year"><strong>От 2007 г.</strong><span>Практически опит</span></div>
+      <div data-testid="trust-fact-equipment"><strong>Собствена техника</strong><span>Багери, Bobcat и самосвали</span></div>
+      <div data-testid="trust-fact-base"><strong>База в Благоевград</strong><span>Регионална организация</span></div>
+      <div data-testid="trust-fact-clients"><strong>Бизнес и частни клиенти</strong><span>Малки и големи обекти</span></div>
+    </div>
+  </section>
+
+  <IntegratedWorkflow />
+  <ServiceIndex />
+  <MachineShowcase limit={4} />
+  <ProjectGrid limit={4} />
+
+  <section class="section why-section" data-testid="why-brezhan-section">
+    <div class="container why-grid">
+      <div class="why-image reveal"><img src="/images/HeroSection/hero-bg-2.jpg" alt="Машинен парк на Брежан Транс" loading="lazy" width="1000" height="900" /><span class="technical">OWN FLEET / BLAGOEVGRAD</span></div>
+      <div class="why-content reveal">
+        <span class="eyebrow">Защо Брежан Транс</span>
+        <h2 data-testid="why-title">Когато техниката е наша, <span class="accent">организацията е по-проста.</span></h2>
+        <div class="why-list">
+          <article data-testid="why-own-equipment"><span>01</span><div><h3>Собствена техника</h3><p>По-малко зависимости между заявката, машината и транспорта.</p></div></article>
+          <article data-testid="why-integrated-service"><span>02</span><div><h3>Няколко дейности от един изпълнител</h3><p>Материал, товарене, транспорт, изкоп и извозване според обекта.</p></div></article>
+          <article data-testid="why-local-terrain"><span>03</span><div><h3>Опит в местния терен</h3><p>Работа в Благоевград и характерните за региона градски, хълмисти и планински условия.</p></div></article>
+          <article data-testid="why-project-scale"><span>04</span><div><h3>За малки и големи обекти</h3><p>От мини багер за ограничен достъп до 17-тонен багер и самосвали.</p></div></article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ProcessArea />
+  <Reviews />
+  <FAQ />
+  <CTASection image="/images/HeroSection/hero-bg-3.jpg" />
 </BaseLayout>
+
+<style>
+  .home-hero { position: relative; min-height: 94vh; display: flex; align-items: flex-end; overflow: hidden; background: var(--ink); color: var(--white); }
+  .home-hero__media, .home-hero__media::after { position: absolute; inset: 0; }
+  .home-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: center; animation: heroIn 1.7s var(--ease) both; }
+  .home-hero__media::after { content: ''; background: linear-gradient(90deg, rgba(10,12,9,.9), rgba(10,12,9,.48) 58%, rgba(10,12,9,.2)), linear-gradient(0deg, rgba(10,12,9,.72), transparent 55%); }
+  .home-hero__content { position: relative; z-index: 1; padding: 11rem 0 clamp(6rem, 10vw, 9rem); }
+  .home-hero__content h1 { max-width: 1050px; margin-bottom: 1.4rem; }
+  .home-hero__content h1 span { color: var(--brand); }
+  .home-hero__content p { max-width: 650px; margin-bottom: 2rem; color: rgba(255,255,255,.78); font-size: clamp(1rem, 1.55vw, 1.25rem); }
+  .home-hero__actions { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .home-hero__rail { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; padding: .8rem var(--pad); border-top: 1px solid rgba(255,255,255,.25); color: rgba(255,255,255,.6); white-space: nowrap; overflow: hidden; }
+  .home-hero__scroll { position: absolute; z-index: 2; right: var(--pad); bottom: 3.8rem; display: flex; gap: .7rem; align-items: center; font-family: var(--font-heading); font-size: .68rem; font-weight: 800; letter-spacing: .15em; }
+  .home-hero__scroll span { color: var(--brand); font-size: 1.2rem; }
+  .trust-strip { background: var(--brand); }
+  .trust-strip .container { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .trust-strip .container > div { padding: 1.5rem clamp(1rem, 3vw, 2.5rem); border-left: 1px solid rgba(21,23,19,.25); }
+  .trust-strip .container > div:last-child { border-right: 1px solid rgba(21,23,19,.25); }
+  .trust-strip strong, .trust-strip span { display: block; }
+  .trust-strip strong { font-family: var(--font-heading); font-size: .9rem; }
+  .trust-strip span { margin-top: .2rem; font-size: .74rem; opacity: .72; }
+  .why-section { background: var(--paper); }
+  .why-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(3rem, 8vw, 8rem); align-items: center; }
+  .why-image { align-self: stretch; }
+  .why-image img { width: 100%; height: calc(100% - 2rem); min-height: 650px; object-fit: cover; }
+  .why-image span { display: block; margin-top: 1rem; color: var(--muted); }
+  .why-content h2 { margin-bottom: 2.5rem; }
+  .why-list { border-top: 1px solid var(--line); }
+  .why-list article { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
+  .why-list article > span { color: var(--brand-deep); font-family: var(--font-heading); font-size: .7rem; font-weight: 800; }
+  .why-list h3 { margin-bottom: .45rem; font-size: 1.15rem; }
+  .why-list p { margin: 0; color: var(--muted); }
+  @media (max-width: 900px) { .trust-strip .container { grid-template-columns: 1fr 1fr; } .why-grid { grid-template-columns: 1fr; } .why-image img { min-height: 0; aspect-ratio: 16 / 10; } }
+  @media (max-width: 580px) { .home-hero { min-height: 88vh; } .home-hero__actions { flex-direction: column; } .home-hero__scroll { display: none; } .trust-strip .container { grid-template-columns: 1fr; } .trust-strip .container > div { border-right: 1px solid rgba(21,23,19,.25); border-bottom: 1px solid rgba(21,23,19,.25); } }
+</style>

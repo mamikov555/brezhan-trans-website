@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  image: string;
+  parent?: { label: string; href: string };
+}
+const { eyebrow, title, intro, image, parent } = Astro.props;
+---
+
+<section class="page-hero" data-testid="page-hero">
+  <div class="page-hero__media"><img src={image} alt="" width="1600" height="1000" fetchpriority="high" /></div>
+  <div class="container page-hero__content">
+    <div class="breadcrumbs" aria-label="Навигационна пътека" data-testid="page-breadcrumbs">
+      <a href="/" data-testid="breadcrumb-home-link">Начало</a>
+      <span> / </span>
+      {parent && <><a href={parent.href} data-testid="breadcrumb-parent-link">{parent.label}</a><span> / </span></>}
+      <span aria-current="page">{eyebrow}</span>
+    </div>
+    <span class="eyebrow" data-testid="page-eyebrow">{eyebrow}</span>
+    <h1 data-testid="page-title">{title}</h1>
+    <p data-testid="page-intro">{intro}</p>
+  </div>
+</section>

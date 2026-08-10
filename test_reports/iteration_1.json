@@ -1,0 +1,55 @@
+{
+  "summary": "Frontend-only validation completed for Astro redesign. All 18 expected routes load locally, key homepage/mobile/quote flows work, but project filtering is broken and public preview URL is blocked by anti-bot challenge during automation.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "ProjectGrid filters (/proekti)",
+        "issue": "Filter buttons do not change active state and do not hide non-matching project cards.",
+        "selector": "[data-testid=\"project-filter-2\"] / [data-testid^=\"project-card-\"]",
+        "priority": "HIGH"
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Public preview testing",
+        "issue": "External preview URL shows anti-bot verification page (Cloudflare challenge), preventing reliable end-to-end automation at the public endpoint.",
+        "affected_selectors": [
+          "N/A - page blocked before app UI renders"
+        ]
+      }
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/src/components/ProjectGrid.astro",
+    "/app/test_reports/artifacts_iter1_local",
+    "/app/dist/sitemap-index.xml",
+    "/app/dist/sitemap-0.xml"
+  ],
+  "action_items": [
+    "Fix project filters on /proekti so button click updates active state and item visibility.",
+    "Investigate why ProjectGrid script is loaded but behavior does not execute in runtime context.",
+    "Ensure public preview URL is accessible without bot challenge for QA automation/user validation."
+  ],
+  "critical_code_review_comments": [
+    "ProjectGrid filter JS appears shipped but no observable event effect; likely runtime binding/execution issue requiring explicit DOM-ready-safe initialization.",
+    "/uslugi/gradinarski-uslugi route exists only as legacy redirect; verify if this route should remain indexed/discoverable in final IA and sitemap.",
+    "Sitemap generated correctly in production build (sitemap-index.xml + sitemap-0.xml), but runtime local endpoint /sitemap.xml differs from build output; align preview serving behavior to avoid SEO verification confusion."
+  ],
+  "updated_files": [
+    "/app/test_reports/iteration_1.json"
+  ],
+  "success_rate": {
+    "backend": "N/A (frontend-only)",
+    "frontend": "85%"
+  },
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Primary blocker on public endpoint: anti-bot challenge. Functional validation was done on local preview (127.0.0.1:3000). Reproduce filter bug quickly on /proekti by clicking 'Изкопи' and observe no active-state change + no hidden cards. Quote form tested with FormSubmit interception only (no real email sent).",
+  "rca of the issue": "Project filter bug reproduction: open /proekti -> click [data-testid='project-filter-2'] -> active button remains 'ВСИЧКИ' and all five cards stay visible (hidden=false). ProjectGrid module script is present and loaded, but click behavior does not take effect at runtime. Mitigation direction: initialize listeners after DOM readiness and verify no script scoping/dedup interaction suppresses handler registration."
+}

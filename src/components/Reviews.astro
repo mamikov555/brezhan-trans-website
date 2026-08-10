@@ -1,0 +1,31 @@
+---
+import { reviews } from '../data/site';
+---
+
+{reviews.length > 0 && (
+  <section class="section reviews-section" data-testid="reviews-section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Отзиви от клиенти</span>
+        <h2 data-testid="reviews-title">Опит от <span class="accent">реални обекти.</span></h2>
+      </div>
+      <div class="reviews-list">
+        {reviews.map((review, index) => (
+          <blockquote class="reveal" data-testid={`review-${index + 1}`}>
+            <p>{review.text}</p>
+            <footer><strong>{review.name}</strong>{review.company && <span>{review.company}</span>}<span>{review.service}</span>{review.source && <span>{review.source}</span>}</footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .reviews-section { background: var(--paper-2); }
+  .reviews-list { border-top: 1px solid var(--line); }
+  blockquote { display: grid; grid-template-columns: 1fr .4fr; gap: 2rem; margin: 0; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+  blockquote p { font-family: var(--font-heading); font-size: clamp(1.2rem, 2vw, 1.8rem); font-weight: 700; }
+  blockquote footer span, blockquote footer strong { display: block; }
+  blockquote footer span { color: var(--muted); font-size: .8rem; }
+</style>

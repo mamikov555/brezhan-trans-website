@@ -1,255 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import IntegratedWorkflow from '../components/IntegratedWorkflow.astro';
 import CTASection from '../components/CTASection.astro';
 ---
 
-<BaseLayout
-  title="За Нас | Брежан Транс ЕООД — Транспортна Фирма Благоевград от 2007 г."
-  description="Научете повече за Брежан Транс ЕООД — транспортна фирма от Благоевград с 10+ години опит. Собствена техника, опитен екип, коректно обслужване."
-  ogTitle="За Нас | Брежан Транс ЕООД — Благоевград"
-  ogDescription="Транспортна фирма от Благоевград с 10+ години опит. Собствена техника, опитен екип."
->
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Начало", "item": "https://brezhanstrans.netlify.app/" },
-      { "@type": "ListItem", "position": 2, "name": "За Нас", "item": "https://brezhanstrans.netlify.app/za-nas" }
-    ]
-  })} />
-
-  <!-- Page Hero -->
-  <section class="page-hero">
-    <div class="page-hero-bg"></div>
-    <div class="container page-hero-content">
-      <span class="section-label">За Нас</span>
-      <h1 class="page-hero-title">
-        <em>Нашата</em> <strong>История</strong>
-      </h1>
-      <div class="gold-line"></div>
+<BaseLayout title="За Брежан Транс | Собствена техника от 2007 г." description="Брежан Транс работи от 2007 г. с база в Благоевград, собствена земекопна техника и транспорт за бизнес и частни обекти." image="/images/HeroSection/hero-bg-2.jpg">
+  <PageHero eyebrow="За нас" title="Работата ни се вижда на терена." intro="От 2007 г. организираме техника, материали и транспорт за обекти в Благоевград и региона." image="/images/HeroSection/hero-bg-2.jpg" />
+  <section class="section about-story" data-testid="about-story-section">
+    <div class="container story-grid">
+      <div class="story-copy reveal">
+        <span class="eyebrow">Брежан Транс / От 2007 г.</span>
+        <h2 data-testid="about-story-title">Собствената техника променя <span class="accent">начина на работа.</span></h2>
+        <p>Брежан Транс е базирана в Благоевград и работи по земекопни, транспортни и материални доставки за строителни фирми, земеделски стопанства и частни клиенти.</p>
+        <p>Когато багерът, товарачът и транспортът са част от една организация, различните етапи на обекта могат да бъдат планирани по-пряко.</p>
+        <p>Машинният парк покрива работа в ограничени пространства, тежки изкопи, товарене, разстилане и транспорт на инертни материали и земни маси.</p>
+      </div>
+      <div class="story-image reveal"><img src="/images/HeroSection/hero-bg.jpg" alt="Багер и самосвали на Брежан Транс" loading="lazy" width="1100" height="900" /><span>2007—ДНЕС</span></div>
     </div>
   </section>
-
-  <!-- About Main -->
-  <section class="section">
-    <div class="container about-main-grid">
-      <div class="about-text fade-in-left">
-        <h2>Надежден Партньор в Транспорта и Логистиката</h2>
-        <div class="gold-line"></div>
-        <p>
-          Брежан Транс ЕООД предоставя транспортни, земекопни и логистични услуги в Благоевград, София и региона. Предлагаме доставка на инертни материали, изкопни дейности и транспортни решения за бизнес и частни клиенти.
-        </p>
-        <p>
-          С дългогодишен опит и собствена техника, Брежан Транс е утвърден партньор за транспорт и земекопни дейности в Югозападна България.
-        </p>
-        <p>
-          Осигуряваме доставка на материали, земекопни работи и транспорт за всеки проект. Обслужваме Благоевградска и Софийска области.
-        </p>
-      </div>
-      <div class="about-image fade-in-right">
-        <img src="/images/Services/Доставка на пясък, хумус за градина, дренажен филц, фракция, баластра и др. на най-добри цени!-1.jpg" alt="Доставка на инертни материали от Брежан Транс ЕООД в Благоевград" loading="lazy" width="640" height="450" />
+  <section class="section about-facts section-paper" data-testid="about-facts-section">
+    <div class="container facts-grid">
+      <div class="section-heading reveal"><span class="eyebrow">Как работим</span><h2>Практична организация <span class="accent">според обекта.</span></h2></div>
+      <div class="facts-list reveal">
+        <article data-testid="about-fact-own-fleet"><strong>01</strong><h3>Собствен машинен парк</h3><p>Колесен и мини багер, Bobcat, комбинирани багери, самосвали, MAN и по-малки автомобили.</p></article>
+        <article data-testid="about-fact-local"><strong>02</strong><h3>Местен оперативен опит</h3><p>Работа в градска среда, хълмист и планински терен в Югозападна България.</p></article>
+        <article data-testid="about-fact-clients"><strong>03</strong><h3>Бизнес и частни клиенти</h3><p>От подготовка на частен терен до доставки и земекопни дейности за строителни обекти.</p></article>
+        <article data-testid="about-fact-scale"><strong>04</strong><h3>Различен мащаб</h3><p>Подходяща техника за тесен достъп, малък обект или по-тежка работа.</p></article>
       </div>
     </div>
   </section>
-
-  <!-- Values -->
-  <section class="section values-section">
-    <div class="container">
-      <div class="values-header fade-in">
-        <span class="section-label">Нашите Ценности</span>
-        <h2 class="section-title">Защо Да Изберете Нас</h2>
-        <div class="gold-line"></div>
-      </div>
-      <div class="values-grid">
-        <div class="value-card fade-in" style="transition-delay: 0s">
-          <div class="value-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          </div>
-          <h3>Надеждност</h3>
-          <p>Навременно изпълнение и доставка на всеки проект.</p>
-        </div>
-        <div class="value-card fade-in" style="transition-delay: 0.15s">
-          <div class="value-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 6v6l4 2"/>
-            </svg>
-          </div>
-          <h3>Бързина</h3>
-          <p>Собствен флот от техника за бърза и ефективна работа.</p>
-        </div>
-        <div class="value-card fade-in" style="transition-delay: 0.3s">
-          <div class="value-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-              <path d="M2 17l10 5 10-5"/>
-              <path d="M2 12l10 5 10-5"/>
-            </svg>
-          </div>
-          <h3>Комплексност</h3>
-          <p>Пълен набор услуги — доставка, изкопи, транспорт и полагане.</p>
-        </div>
-        <div class="value-card fade-in" style="transition-delay: 0.45s">
-          <div class="value-icon">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-            </svg>
-          </div>
-          <h3>Най-Добри Цени</h3>
-          <p>Конкурентни цени без компромис с качеството.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Team Section -->
-  <section class="section" id="ekip">
-    <div class="container">
-      <div class="fade-in">
-        <span class="section-label">Нашият Екип</span>
-        <h2 class="section-title">Професионалисти в Действие</h2>
-        <div class="gold-line"></div>
-        <p class="team-text">
-          Нашият екип от опитни специалисти е готов да се справи с всякакъв проект — от доставка на материали и земекопни работи до транспортни и логистични услуги. С години практически опит в транспорта, багерните работи и доставките, ние осигуряваме безупречно изпълнение на всяка поръчка.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <CTASection image="/images/HeroSection/hero-bg-3.jpg" />
+  <IntegratedWorkflow />
+  <CTASection image="/images/HeroSection/hero-bg-3.jpg" title="Имате работа за вършене на терена?" button="Обсъдете обекта" />
 </BaseLayout>
 
 <style>
-  .page-hero {
-    position: relative;
-    padding: 10rem 0 5rem;
-    overflow: hidden;
-  }
-
-  .page-hero-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background:
-      linear-gradient(rgba(26, 26, 26, 0.85), rgba(26, 26, 26, 0.85)),
-      url('/images/HeroSection/hero-bg-2.jpg') center/cover no-repeat;
-    background-color: var(--color-dark);
-  }
-
-  .page-hero-content {
-    position: relative;
-    z-index: 1;
-  }
-
-  .page-hero-title {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
-    text-transform: uppercase;
-  }
-
-  .page-hero-title em {
-    font-style: italic;
-    -webkit-text-stroke: 1px var(--color-white);
-    color: transparent;
-  }
-
-  .page-hero-title strong {
-    color: var(--color-primary);
-  }
-
-  .about-main-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .about-text h2 {
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    margin-bottom: 1rem;
-  }
-
-  .about-text p {
-    color: var(--color-text-muted);
-    line-height: 1.8;
-  }
-
-  .about-image img {
-    width: 100%;
-    height: 450px;
-    object-fit: cover;
-  }
-
-  .values-section {
-    background: var(--color-dark-lighter);
-  }
-
-  .values-header {
-    margin-bottom: 3rem;
-  }
-
-  .values-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2rem;
-  }
-
-  .value-card {
-    padding: 2rem;
-    background: var(--color-dark-card);
-    text-align: center;
-    transition: all var(--transition-normal);
-  }
-
-  .value-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-hover);
-    border-top: 3px solid var(--color-primary);
-  }
-
-  .value-icon {
-    color: var(--color-primary);
-    margin-bottom: 1.25rem;
-  }
-
-  .value-card h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .value-card p {
-    font-size: 0.9rem;
-    color: var(--color-text-muted);
-    margin: 0;
-  }
-
-  .team-text {
-    max-width: 700px;
-    color: var(--color-text-muted);
-    line-height: 1.8;
-  }
-
-  @media (max-width: 1024px) {
-    .about-main-grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    .values-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 600px) {
-    .values-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .page-hero {
-      padding: 8rem 0 3rem;
-    }
-  }
+  .story-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(3rem, 8vw, 8rem); align-items: center; }
+  .story-copy p { color: var(--muted); font-size: 1.03rem; }
+  .story-image { position: relative; }
+  .story-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .story-image > span { position: absolute; right: 0; bottom: 0; padding: 1rem 1.4rem; background: var(--brand); font-family: var(--font-heading); font-size: .75rem; font-weight: 800; letter-spacing: .12em; }
+  .facts-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 8vw, 8rem); }
+  .facts-list { border-top: 1px solid var(--line); }
+  .facts-list article { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.4rem 0; border-bottom: 1px solid var(--line); }
+  .facts-list strong { color: var(--brand-deep); font-size: .72rem; }
+  .facts-list h3 { grid-column: 2; margin: -2rem 0 .4rem; }
+  .facts-list p { grid-column: 2; margin: 0; color: var(--muted); }
+  @media (max-width: 850px) { .story-grid, .facts-grid { grid-template-columns: 1fr; } }
 </style>
