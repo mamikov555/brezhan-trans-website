@@ -22,7 +22,6 @@ import { workflow } from '../data/site';
 
 <style>
   .workflow { position: relative; overflow: hidden; }
-  .workflow::after { content: '01 / 06'; position: absolute; right: -2rem; bottom: -3rem; color: rgba(255,255,255,.025); font-family: var(--font-heading); font-size: 18vw; font-weight: 900; line-height: 1; }
   .workflow-track { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, 1fr); border-block: 1px solid var(--line-light); }
   .workflow-track::before { content: ''; position: absolute; top: 50%; right: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--brand) 0 84%, rgba(255,255,255,.2) 84%); transform: translateY(-50%); }
   .workflow-track li { position: relative; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem 1rem 1.5rem 0; }
