@@ -2,10 +2,10 @@
 import PageHero from './PageHero.astro';
 import FAQ from './FAQ.astro';
 import CTASection from './CTASection.astro';
-import { projects, faqs } from '../data/site';
+import { projects, faqs, serviceFaqs } from '../data/site';
 const { service, slug } = Astro.props as { service: any; slug: string };
 const relatedProject = projects.find((project) => project.serviceHref.endsWith(slug));
-const serviceFaqs = faqs.slice(1, 6);
+const pageFaqs = serviceFaqs[slug] ?? faqs;
 ---
 
 <PageHero eyebrow={service.eyebrow} title={service.title} intro={service.intro} image={service.hero} parent={{ label: 'Услуги', href: '/uslugi' }} />
@@ -14,8 +14,8 @@ const serviceFaqs = faqs.slice(1, 6);
   <div class="container service-detail__grid">
     <div class="section-heading reveal">
       <span class="eyebrow">Какво включва</span>
-      <h2 data-testid="service-detail-title">Конкретна работа. <span class="accent">Ясна организация.</span></h2>
-      <p>{service.intro}</p>
+      <h2 data-testid="service-detail-title">{service.itemsTitle}</h2>
+      <p>{service.itemsIntro}</p>
     </div>
     <div class="service-capabilities reveal">
       {service.items.map((item: string[], index: number) => (
@@ -32,7 +32,7 @@ const serviceFaqs = faqs.slice(1, 6);
     <div class="operation-image reveal"><img src={service.hero} alt={service.eyebrow} loading="lazy" width="1100" height="900" /></div>
     <div class="operation-content reveal">
       <span class="eyebrow">Организация на обекта</span>
-      <h2>От заявката <span class="accent">до изпълнението.</span></h2>
+      <h2>{service.processTitle}</h2>
       <ol>{service.process.map((step: string, index: number) => <li data-testid={`service-process-step-${index + 1}`}><span>0{index + 1}</span>{step}</li>)}</ol>
       <div class="equipment-line">
         <span class="technical">Подходяща техника</span>
@@ -48,7 +48,7 @@ const serviceFaqs = faqs.slice(1, 6);
     <div class="container related-grid">
       <a class="related-image reveal" href={`/proekti/${relatedProject.slug}`} data-testid="service-related-project-image-link"><img src={relatedProject.image} alt={relatedProject.title} loading="lazy" width="1200" height="800" /></a>
       <div class="related-content reveal">
-        <span class="eyebrow">Реален обект / {relatedProject.location}</span>
+        <span class="eyebrow">Изпълнен обект / {relatedProject.location}</span>
         <h2>{relatedProject.title}</h2>
         <p>{relatedProject.summary}</p>
         <a class="text-link" href={`/proekti/${relatedProject.slug}`} data-testid="service-related-project-link">Вижте обекта</a>
@@ -57,7 +57,7 @@ const serviceFaqs = faqs.slice(1, 6);
   </section>
 )}
 
-<FAQ faqs={serviceFaqs} title="Преди да изпратите запитване." />
+<FAQ faqs={pageFaqs} />
 <CTASection image={service.hero} button={service.cta} />
 
 <style>

@@ -1,15 +1,15 @@
 ---
 import { faqs as defaultFaqs } from '../data/site';
 interface Props { faqs?: { question: string; answer: string }[]; title?: string; }
-const { faqs = defaultFaqs, title = 'Практични отговори преди заявката.' } = Astro.props;
+const { faqs = defaultFaqs, title = 'Често задавани въпроси' } = Astro.props;
 ---
 
 <section class="section faq-section" data-testid="faq-section">
   <div class="container faq-layout">
     <div class="section-heading reveal">
-      <span class="eyebrow">Често задавани въпроси</span>
+      <span class="eyebrow">Въпроси и отговори</span>
       <h2 data-testid="faq-title">{title}</h2>
-      <p>Ако обектът ви има специфичен достъп или комбинира няколко дейности, изпратете кратко описание.</p>
+      <p>Ако не намирате отговор на вашия въпрос, обадете се или изпратете кратко описание на обекта.</p>
     </div>
     <div class="faq-list reveal">
       {faqs.map((faq, index) => (

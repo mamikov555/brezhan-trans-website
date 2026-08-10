@@ -6,14 +6,14 @@ import FAQ from '../components/FAQ.astro';
 import { contact } from '../data/site';
 ---
 
-<BaseLayout title="Контакти и оферта | Брежан Транс" description="Опишете обекта и поискайте оферта за земекопни работи, инертни материали, транспорт или селскостопанска доставка. Телефон 0886 411 157." image="/images/HeroSection/hero-bg-3.jpg">
-  <PageHero eyebrow="Контакти" title="Кажете ни какво трябва да се направи." intro="Изпратете местоположение и кратко описание или се обадете директно." image="/images/HeroSection/hero-bg-3.jpg" />
+<BaseLayout title="Контакти | Брежан Транс" description="Опишете обекта и поискайте оферта за земекопни работи, инертни материали, транспорт или селскостопанска доставка. Телефон 0886 411 157." image="/images/HeroSection/hero-bg-3.jpg">
+  <PageHero eyebrow="Контакти" title="Кажете ни какво трябва да се направи." intro="Изпратете местоположение и кратко описание на работата или се обадете директно." image="/images/HeroSection/hero-bg-3.jpg" />
   <section class="section contact-section" id="zapitvane" data-testid="contact-quote-section">
     <div class="container contact-grid">
       <aside class="contact-info reveal">
         <span class="eyebrow">Директен контакт</span>
-        <h2 data-testid="contact-title">Обектът започва <span class="accent">с кратък разговор.</span></h2>
-        <p>Най-полезната информация е местоположението, какво трябва да се направи и има ли особености при достъпа.</p>
+        <h2 data-testid="contact-title">Свържете се <span class="accent">с нас</span></h2>
+        <p>За да ви дадем по-точна информация, изпратете местоположението на обекта, кратко описание на работата и телефон за контакт.</p>
         <div class="contact-lines">
           <div><span>Телефон</span><a href={contact.phoneHref} data-testid="contact-phone-link">{contact.phone}</a></div>
           <div><span>Имейл</span><a href={contact.emailHref} data-testid="contact-email-link">{contact.email}</a></div>
@@ -27,12 +27,12 @@ import { contact } from '../data/site';
   </section>
   <section class="contact-map" data-testid="contact-area-visual">
     <div class="container">
-      <span class="technical">BLAGOEVGRAD / 42.0107° N / 23.0945° E</span>
-      <h2>Базирани в Благоевград.<br/><span>Работим според обекта.</span></h2>
-      <p>За по-отдалечена локация изпратете запитване, за да проверим възможността за доставка или работа.</p>
+      <span class="technical">Благоевград • 42.0107° N / 23.0945° E</span>
+      <h2>Благоевград и <span>Югозападна България</span></h2>
+      <p>Работим основно в региона. За по-отдалечени обекти се свържете с нас, за да уточним дали можем да поемем заявката.</p>
     </div>
   </section>
-  <FAQ title="Какво да изпратите за точна оферта." />
+  <FAQ />
 </BaseLayout>
 
 <style>

@@ -28,7 +28,7 @@ const relatedService = services.find((service) => service.href === project.servi
     <div class="container project-overview">
       <div class="section-heading reveal">
         <span class="eyebrow">Задачата</span>
-        <h2 data-testid="project-task-title">Работа според <span class="accent">реалния терен.</span></h2>
+        <h2 data-testid="project-task-title">Какво беше <span class="accent">необходимо</span></h2>
         <p data-testid="project-summary">{project.summary}</p>
       </div>
       <div class="project-scope reveal">
@@ -45,19 +45,19 @@ const relatedService = services.find((service) => service.href === project.servi
   </section>
 
   <section class="project-gallery" aria-label="Галерия от обекта" data-testid="project-gallery">
-    {project.gallery.map((image: string, index: number) => <figure class={`gallery-${index + 1}`}><img src={image} alt={`${project.title} — снимка ${index + 1}`} loading={index === 0 ? 'eager' : 'lazy'} width="1200" height="900" /></figure>)}
+    {project.gallery.map((image: string, index: number) => <figure class={`gallery-${index + 1}`}><img src={image} alt={`${project.title}, снимка ${index + 1}`} loading={index === 0 ? 'eager' : 'lazy'} width="1200" height="900" /></figure>)}
   </section>
 
   <section class="section result-section section-dark" data-testid="project-result-section">
     <div class="container result-grid reveal">
       <span class="technical">Резултат / {project.location}</span>
-      <h2>Дейностите са изпълнени в рамките на <span class="accent">описания обхват.</span></h2>
+      <h2>Дейностите са изпълнени в <span class="accent">описания обхват</span></h2>
       <p>Не публикуваме непотвърдени количества, срокове или резултати. За подобен обект изпратете местоположение и кратко описание.</p>
       {relatedService && <a class="btn btn-primary" href={relatedService.href} data-testid="project-related-service-link">Вижте {relatedService.title.toLowerCase()}</a>}
     </div>
   </section>
 
-  <CTASection image={project.image} title="Имате подобен обект?" text="Изпратете местоположение и кратко описание. Ще уточним техниката, материала и транспорта." />
+  <CTASection image={project.image} title="Имате подобен обект?" text="Изпратете местоположение и кратко описание на работата, за да уточним каква техника или транспорт са необходими." />
 </BaseLayout>
 
 <style>

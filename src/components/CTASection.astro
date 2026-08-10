@@ -8,8 +8,8 @@ interface Props {
 }
 const {
   image = '/images/HeroSection/hero-bg-3.jpg',
-  title = 'Имате обект? Нека уточним какво ще е необходимо.',
-  text = 'Изпратете местоположение и кратко описание. Ще уточним необходимите материали, техника и транспорт.',
+  title = 'Имате нужда от техника, материал или транспорт?',
+  text = 'Изпратете местоположението на обекта и кратко описание на работата. Ще се свържем с вас, за да уточним подробностите.',
   button = 'Поискайте оферта',
 } = Astro.props;
 ---
@@ -17,7 +17,6 @@ const {
 <section class="closing-cta" data-testid="closing-cta-section">
   <div class="closing-cta__image"><img src={image} alt="Техника на Брежан Транс на работен обект" loading="lazy" width="1200" height="800" /></div>
   <div class="closing-cta__content reveal">
-    <span class="eyebrow">Следващият обект</span>
     <h2 data-testid="closing-cta-title">{title}</h2>
     <p data-testid="closing-cta-text">{text}</p>
     <div class="closing-cta__actions">

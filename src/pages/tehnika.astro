@@ -6,26 +6,26 @@ import ProjectGrid from '../components/ProjectGrid.astro';
 import CTASection from '../components/CTASection.astro';
 ---
 
-<BaseLayout title="Техника | Багери, Bobcat и самосвали | Брежан Транс" description="Собствена техника за различни обекти: 17-тонен колесен багер, мини багер 2.5 t, Bobcat 873, самосвали Scania, MAN и комбинирани багери." image="/images/Equipment/SamosvaliScania.jpg">
-  <PageHero eyebrow="Техника" title="Собствена техника за различни типове обекти." intro="Машината се избира според достъпа, терена, материала и обема работа." image="/images/Equipment/SamosvaliScania.jpg" />
-  <MachineShowcase />
+<BaseLayout title="Багери, Bobcat и самосвали | Брежан Транс" description="Техниката на Брежан Транс: 17-тонен колесен багер, мини багер 2.5 t, Bobcat 873, самосвали Scania, MAN и комбинирани багери." image="/images/Equipment/SamosvaliScania.jpg">
+  <PageHero eyebrow="Техника" title="Нашата техника" intro="Избираме машината според вида работа, достъпа до обекта, терена и необходимия транспорт." image="/images/Equipment/SamosvaliScania.jpg" />
+  <MachineShowcase heading="Машинен парк" showAllLink={false} />
   <section class="section machine-choice" data-testid="machine-choice-section">
     <div class="container choice-grid">
       <div class="section-heading reveal">
         <span class="eyebrow">Избор на машина</span>
-        <h2 data-testid="machine-choice-title">Не е нужно да знаете <span class="accent">коя техника ви трябва.</span></h2>
-        <p>Опишете работата и достъпа до обекта. Ние ще уточним машината и транспорта.</p>
+        <h2 data-testid="machine-choice-title">Коя техника е подходяща <span class="accent">за обекта?</span></h2>
+        <p>Кажете ни каква работа трябва да се извърши и какъв е достъпът. Ще преценим коя машина е подходяща.</p>
       </div>
       <div class="choice-list reveal">
-        <article data-testid="machine-choice-heavy"><span>HEAVY</span><h3>Тежък изкоп и голям терен</h3><p>17-тонен колесен багер и самосвали за извозване или насип.</p></article>
-        <article data-testid="machine-choice-tight"><span>COMPACT</span><h3>Тесен достъп и комуникации</h3><p>Мини багер 2.5 t за канали, ВиК, електрически трасета и малки обекти.</p></article>
-        <article data-testid="machine-choice-loading"><span>LOADING</span><h3>Товарене и разстилане</h3><p>Bobcat 873 или комбиниран багер според материала и пространството.</p></article>
-        <article data-testid="machine-choice-transport"><span>TRANSPORT</span><h3>Материал и земни маси</h3><p>Самосвали, MAN и по-малки автомобили според количеството и достъпа.</p></article>
+        <article data-testid="machine-choice-heavy"><span>Тежки изкопи</span><h3>Тежък изкоп и голям терен</h3><p>17-тонен колесен багер и самосвали за извозване или насип.</p></article>
+        <article data-testid="machine-choice-tight"><span>Ограничен достъп</span><h3>Тесен достъп и комуникации</h3><p>Мини багер 2.5 t за канали, ВиК, електрически трасета и малки обекти.</p></article>
+        <article data-testid="machine-choice-loading"><span>Товарене</span><h3>Товарене и разстилане</h3><p>Bobcat 873 или комбиниран багер според материала и пространството.</p></article>
+        <article data-testid="machine-choice-transport"><span>Транспорт</span><h3>Материал и земни маси</h3><p>Самосвали, MAN и по-малки автомобили според количеството и достъпа.</p></article>
       </div>
     </div>
   </section>
   <ProjectGrid limit={3} />
-  <CTASection image="/images/Services/Izkop-1.jpg" title="Опишете работата. Ще уточним правилната машина." button="Заявете техника" />
+  <CTASection image="/images/Services/Izkop-1.jpg" title="Имате нужда от техника за обект?" text="Опишете каква работа трябва да се извърши и какъв е достъпът. Ще преценим коя машина е подходяща." button="Заявете техника" />
 </BaseLayout>
 
 <style>
@@ -33,7 +33,7 @@ import CTASection from '../components/CTASection.astro';
   .choice-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(3rem, 8vw, 8rem); }
   .choice-grid .section-heading { position: sticky; top: 8rem; align-self: start; }
   .choice-list { border-top: 1px solid var(--line); }
-  .choice-list article { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+  .choice-list article { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
   .choice-list article > span { color: var(--brand-deep); font-family: var(--font-heading); font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
   .choice-list h3 { grid-column: 2; margin: -2rem 0 .5rem; }
   .choice-list p { grid-column: 2; margin: 0; color: var(--muted); }

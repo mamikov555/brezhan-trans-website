@@ -46,23 +46,23 @@ import { contact } from '../data/site';
     <div class="home-hero__media"><img src="/images/HeroSection/hero-bg.jpg" alt="Багер и самосвали на Брежан Транс работят на терен" width="1600" height="1200" fetchpriority="high" /></div>
     <div class="container home-hero__content">
       <span class="eyebrow" data-testid="hero-location">Благоевград • Югозападна България</span>
-      <h1 data-testid="hero-title">От изкопа до доставката. <span>Със собствена техника.</span></h1>
-      <p data-testid="hero-description">Земекопни работи, инертни материали и транспорт за бизнес и частни обекти.</p>
+      <h1 data-testid="hero-title">Земекопни работи, доставки и транспорт <span>със собствена техника.</span></h1>
+      <p data-testid="hero-description">Работим с фирми и частни клиенти в Благоевград и региона.</p>
       <div class="home-hero__actions">
         <a class="btn btn-primary" href="/kontakti#zapitvane" data-testid="hero-quote-link">Поискайте оферта</a>
         <a class="btn btn-outline" href={contact.phoneHref} data-testid="hero-phone-link">{contact.phone}</a>
       </div>
     </div>
-    <div class="home-hero__rail technical" data-testid="hero-capability-rail">MATERIAL / LOADING / TRANSPORT / EXCAVATION / PLACEMENT</div>
-    <a class="home-hero__scroll" href="#doverie" aria-label="Към следващата секция" data-testid="hero-scroll-link">SCROLL <span>↓</span></a>
+    <div class="home-hero__rail technical" data-testid="hero-capability-rail">Материали • Товарене • Транспорт • Изкопи • Полагане</div>
+    <a class="home-hero__scroll" href="#doverie" aria-label="Към следващата секция" data-testid="hero-scroll-link">Надолу <span>↓</span></a>
   </section>
 
   <section class="trust-strip" id="doverie" aria-label="Факти за Брежан Транс" data-testid="trust-strip">
     <div class="container">
-      <div data-testid="trust-fact-year"><strong>От 2007 г.</strong><span>Практически опит</span></div>
-      <div data-testid="trust-fact-equipment"><strong>Собствена техника</strong><span>Багери, Bobcat и самосвали</span></div>
-      <div data-testid="trust-fact-base"><strong>База в Благоевград</strong><span>Регионална организация</span></div>
-      <div data-testid="trust-fact-clients"><strong>Бизнес и частни клиенти</strong><span>Малки и големи обекти</span></div>
+      <div data-testid="trust-fact-year"><strong>От 2007 г.</strong><span>Опит в транспортните и земекопните дейности</span></div>
+      <div data-testid="trust-fact-equipment"><strong>Собствена техника</strong><span>Багери, Bobcat, самосвали и товарни автомобили</span></div>
+      <div data-testid="trust-fact-base"><strong>База в Благоевград</strong><span>Работа по обекти в региона</span></div>
+      <div data-testid="trust-fact-clients"><strong>Фирми и частни клиенти</strong><span>Техника и транспорт според конкретния обект</span></div>
     </div>
   </section>
 
@@ -73,15 +73,16 @@ import { contact } from '../data/site';
 
   <section class="section why-section" data-testid="why-brezhan-section">
     <div class="container why-grid">
-      <div class="why-image reveal"><img src="/images/HeroSection/hero-bg-2.jpg" alt="Машинен парк на Брежан Транс" loading="lazy" width="1000" height="900" /><span class="technical">OWN FLEET / BLAGOEVGRAD</span></div>
+      <div class="why-image reveal"><img src="/images/HeroSection/hero-bg-2.jpg" alt="Машинен парк на Брежан Транс" loading="lazy" width="1000" height="900" /><span class="technical">Собствена техника • Благоевград</span></div>
       <div class="why-content reveal">
         <span class="eyebrow">Защо Брежан Транс</span>
-        <h2 data-testid="why-title">Когато техниката е наша, <span class="accent">организацията е по-проста.</span></h2>
+        <h2 data-testid="why-title">Собствена техника <span class="accent">и транспорт</span></h2>
+        <p class="why-intro">Багерите, товарната техника и транспортът са част от една организация. Това улеснява работата, когато за един обект са необходими няколко дейности.</p>
         <div class="why-list">
-          <article data-testid="why-own-equipment"><span>01</span><div><h3>Собствена техника</h3><p>По-малко зависимости между заявката, машината и транспорта.</p></div></article>
-          <article data-testid="why-integrated-service"><span>02</span><div><h3>Няколко дейности от един изпълнител</h3><p>Материал, товарене, транспорт, изкоп и извозване според обекта.</p></div></article>
-          <article data-testid="why-local-terrain"><span>03</span><div><h3>Опит в местния терен</h3><p>Работа в Благоевград и характерните за региона градски, хълмисти и планински условия.</p></div></article>
-          <article data-testid="why-project-scale"><span>04</span><div><h3>За малки и големи обекти</h3><p>От мини багер за ограничен достъп до 17-тонен багер и самосвали.</p></div></article>
+          <article data-testid="why-own-equipment"><span>01</span><div><h3>Собствена техника</h3><p>Багери, Bobcat, самосвали и товарни автомобили според вида работа.</p></div></article>
+          <article data-testid="why-integrated-service"><span>02</span><div><h3>Няколко дейности от една фирма</h3><p>Доставка, товарене, транспорт, изкоп, полагане и извозване.</p></div></article>
+          <article data-testid="why-local-terrain"><span>03</span><div><h3>Опит в региона</h3><p>Работим по обекти в Благоевград и Югозападна България.</p></div></article>
+          <article data-testid="why-project-scale"><span>04</span><div><h3>Различни по мащаб обекти</h3><p>От работа с мини багер при ограничен достъп до тежки изкопи и транспорт със самосвали.</p></div></article>
         </div>
       </div>
     </div>
@@ -118,7 +119,8 @@ import { contact } from '../data/site';
   .why-image { align-self: stretch; }
   .why-image img { width: 100%; height: calc(100% - 2rem); min-height: 650px; object-fit: cover; }
   .why-image span { display: block; margin-top: 1rem; color: var(--muted); }
-  .why-content h2 { margin-bottom: 2.5rem; }
+  .why-content h2 { margin-bottom: 1.25rem; }
+  .why-intro { max-width: 620px; margin-bottom: 2.5rem; color: var(--muted); }
   .why-list { border-top: 1px solid var(--line); }
   .why-list article { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
   .why-list article > span { color: var(--brand-deep); font-family: var(--font-heading); font-size: .7rem; font-weight: 800; }
