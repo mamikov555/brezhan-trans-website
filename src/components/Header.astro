@@ -100,7 +100,7 @@ const nav = [
   .site-header { position: fixed; z-index: 1000; top: 0; right: 0; left: 0; height: 92px; color: var(--white); transition: height .35s var(--ease), background-color .35s ease, color .35s ease, border-color .35s ease; }
   .header-inner { height: 100%; display: grid; grid-template-columns: minmax(200px, 300px) 1fr auto; align-items: center; gap: 2rem; padding-inline: var(--pad); border-bottom: 1px solid rgba(255,255,255,.22); }
   .brand { align-self: stretch; display: flex; align-items: center; margin-left: calc(var(--pad) * -1); padding: .8rem var(--pad); background: rgba(245,242,233,.96); clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%); }
-  .brand img { width: min(235px, 100%); height: auto; }
+  .brand img { width: min(235px, 100%); height: auto; transition: width .35s var(--ease); }
   .desktop-nav { display: flex; justify-content: center; align-items: center; gap: clamp(.8rem, 2vw, 2.2rem); }
   .nav-link { position: relative; padding-block: 2rem; font-family: var(--font-heading); font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
   .nav-link::after { content: ''; position: absolute; right: 0; bottom: 1.45rem; left: 0; height: 2px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
@@ -127,6 +127,11 @@ const nav = [
   .site-header.scrolled, .site-header.menu-active { height: 76px; background: rgba(245,242,233,.97); color: var(--ink); backdrop-filter: blur(12px); }
   .site-header.scrolled .header-inner, .site-header.menu-active .header-inner { border-color: var(--line); }
   .site-header.scrolled .brand, .site-header.menu-active .brand { background: transparent; }
+  /* Лентата става по-ниска от съдържанието си: логото се смалява, за да стои всичко по средата, а не върху долния ръб. */
+  @media (min-width: 651px) {
+    .site-header.scrolled .header-inner, .site-header.menu-active .header-inner { grid-template-rows: 100%; }
+    .site-header.scrolled .brand img, .site-header.menu-active .brand img { width: min(185px, 100%); }
+  }
 
   @media (max-width: 1120px) {
     .desktop-nav, .phone, .quote { display: none; }
