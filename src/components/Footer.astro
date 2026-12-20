@@ -6,7 +6,7 @@ const year = new Date().getFullYear();
 <footer class="footer" data-testid="site-footer">
   <div class="container footer-top">
     <div class="footer-brand">
-      <img src="/images/Logo/BrezhanLogo-removebg-preview.png" alt="Брежан Транс" width="420" height="113" loading="lazy" />
+      <img src="/images/web/logo.png" alt="Брежан Транс" width="420" height="128" loading="lazy" />
       <p data-testid="footer-positioning">Изкопни работи, инертни материали и транспорт със собствена техника.</p>
       <span class="technical">Благоевград, България</span>
     </div>
@@ -46,6 +46,8 @@ const year = new Date().getFullYear();
   .footer-top a:hover { color: var(--white) !important; transform: translateX(4px); }
   .footer-contact .footer-phone { color: var(--white) !important; font-family: var(--font-heading); font-size: clamp(1.35rem, 2.4vw, 2.2rem); font-weight: 800; }
   .footer-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line-light); color: rgba(255,255,255,.5); font-size: .78rem; }
+  .footer-bottom a { margin-block: -.65rem; padding-block: .65rem; }
   @media (max-width: 950px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 900px) { .footer { padding-bottom: 6.2rem; } } /* място за долната лента с бутони */
   @media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; } .footer-bottom { flex-direction: column; gap: .5rem; } }
 </style>

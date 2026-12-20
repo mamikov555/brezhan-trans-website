@@ -8,7 +8,7 @@ import { contact } from '../data/site';
 
 <BaseLayout title="Контакти | Брежан Транс" description="Опишете обекта и поискайте оферта за изкопни работи, инертни материали, транспорт или селскостопанска доставка. Телефон 0886 411 157." image="/images/HeroSection/hero-bg-3.jpg">
   <PageHero eyebrow="Контакти" title="Кажете ни какво трябва да се направи." intro="Изпратете местоположение и кратко описание на работата или се обадете директно." image="/images/HeroSection/hero-bg-3.jpg" />
-  <section class="section contact-section" id="zapitvane" data-testid="contact-quote-section">
+  <section class="section contact-section" data-testid="contact-quote-section">
     <div class="container contact-grid">
       <aside class="contact-info reveal">
         <span class="eyebrow">Директен контакт</span>
@@ -22,7 +22,7 @@ import { contact } from '../data/site';
         </div>
         <a class="text-link" href={contact.facebook} target="_blank" rel="noopener noreferrer" data-testid="contact-facebook-link">Facebook</a>
       </aside>
-      <div class="reveal"><QuoteForm /></div>
+      <div class="contact-form reveal" id="zapitvane"><QuoteForm /></div>
     </div>
   </section>
   <section class="contact-map" data-testid="contact-area-visual">
@@ -39,13 +39,14 @@ import { contact } from '../data/site';
   .contact-section { background: var(--paper-2); }
   .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 7vw, 7rem); align-items: start; }
   .contact-info { position: sticky; top: 8rem; }
+  .contact-form { scroll-margin-top: 6.5rem; }
   .contact-info > p { color: var(--muted); }
   .contact-lines { margin: 2rem 0; border-top: 1px solid var(--line); }
   .contact-lines > div { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
   .contact-lines span, .contact-lines a, .contact-lines strong { display: block; }
-  .contact-lines span { color: var(--brand-deep); font-family: var(--font-heading); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-  .contact-lines a, .contact-lines strong { margin-top: .35rem; font-family: var(--font-heading); font-size: 1.08rem; }
-  .contact-lines a:hover { color: var(--brand-deep); }
+  .contact-lines span { color: var(--brand-text); font-family: var(--font-heading); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  .contact-lines a, .contact-lines strong { margin-top: .35rem; font-family: var(--font-heading); font-size: 1.08rem; font-weight: 700; }
+  .contact-lines a:hover { color: var(--brand-text); }
   .contact-map { position: relative; min-height: 520px; display: flex; align-items: center; overflow: hidden; padding: 6rem 0; background: var(--ink); color: var(--white); }
   .contact-map::before, .contact-map::after { content: ''; position: absolute; border: 1px solid rgba(255,255,255,.13); border-radius: 50%; }
   .contact-map::before { width: 700px; height: 700px; right: -150px; top: -300px; }

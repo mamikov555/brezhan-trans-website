@@ -7,6 +7,7 @@ interface Props {
   parent?: { label: string; href: string };
 }
 const { eyebrow, title, intro, image, parent } = Astro.props;
+const longWord = title.split(' ').some((word) => word.length > 12);
 ---
 
 <section class="page-hero" data-testid="page-hero">
@@ -19,7 +20,7 @@ const { eyebrow, title, intro, image, parent } = Astro.props;
       <span aria-current="page">{eyebrow}</span>
     </div>
     <span class="eyebrow" data-testid="page-eyebrow">{eyebrow}</span>
-    <h1 data-testid="page-title">{title}</h1>
+    <h1 class:list={[longWord && 'long-word']} data-testid="page-title">{title}</h1>
     <p data-testid="page-intro">{intro}</p>
   </div>
 </section>

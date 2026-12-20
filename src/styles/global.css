@@ -1,7 +1,9 @@
 /* Брежан Транс — industrial editorial system */
 :root {
   --brand: #f2a900;
-  --brand-deep: #c78300;
+  /* За светъл фон: --brand-deep в заглавия и линии, --brand-text в дребен текст. */
+  --brand-deep: #b07400;
+  --brand-text: #8f5d00;
   --brand-soft: #fff2cf;
   --ink: #151713;
   --ink-2: #24261f;
@@ -17,6 +19,7 @@
   --pad: clamp(1.25rem, 4vw, 4rem);
   --section: clamp(5rem, 10vw, 9rem);
   --ease: cubic-bezier(.22, 1, .36, 1);
+  --hero-top: linear-gradient(180deg, rgba(10,12,9,.62), transparent 10rem); /* сянка под менюто */
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -24,7 +27,7 @@ html { scroll-behavior: smooth; background: var(--ink); }
 body { margin: 0; overflow-x: hidden; background: var(--paper); color: var(--ink); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; }
 body.menu-open { overflow: hidden; }
 body.menu-open .mobile-actions { display: none; }
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 button { color: inherit; }
@@ -42,8 +45,8 @@ p { max-width: 70ch; }
 .section { padding-block: var(--section); }
 .section-dark { background: var(--ink); color: var(--white); }
 .section-paper { background: var(--paper-2); }
-.eyebrow { display: inline-flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; color: var(--brand-deep); font-family: var(--font-heading); font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-.section-dark .eyebrow { color: var(--brand); }
+.eyebrow { display: inline-flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem; color: var(--brand-text); font-family: var(--font-heading); font-size: .74rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.section-dark .eyebrow, [data-hero] .eyebrow { color: var(--brand); }
 .section-heading { max-width: 920px; margin-bottom: clamp(3rem, 6vw, 5rem); }
 .section-heading p { margin: 1.5rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.4vw, 1.18rem); }
 .section-dark .section-heading p { color: rgba(255,255,255,.65); }
@@ -60,18 +63,20 @@ p { max-width: 70ch; }
 .btn-outline { border-color: currentColor; color: var(--white); }
 .btn-outline:hover { background: var(--white); color: var(--ink); }
 .btn-dark { background: var(--ink); color: var(--white); }
-.text-link { display: inline-flex; align-items: center; gap: .65rem; font-family: var(--font-heading); font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.text-link { position: relative; display: inline-flex; align-items: center; gap: .65rem; font-family: var(--font-heading); font-size: .76rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+/* По-голяма площ за докосване, без да се мести текстът. */
+.text-link::before { content: ''; position: absolute; inset: -.8rem 0; }
 .text-link::after { content: '→'; transition: transform .25s var(--ease); }
 .text-link:hover::after { transform: translateX(6px); }
 
 .page-hero { position: relative; min-height: min(78vh, 780px); display: grid; align-items: end; overflow: hidden; color: var(--white); background: var(--ink); }
 .page-hero__media, .page-hero__media::after { position: absolute; inset: 0; }
 .page-hero__media img { width: 100%; height: 100%; object-fit: cover; }
-.page-hero__media::after { content: ''; background: linear-gradient(90deg, rgba(10,12,9,.88) 0%, rgba(10,12,9,.56) 48%, rgba(10,12,9,.2) 100%), linear-gradient(0deg, rgba(10,12,9,.78), transparent 55%); }
+.page-hero__media::after { content: ''; background: var(--hero-top), linear-gradient(90deg, rgba(10,12,9,.88) 0%, rgba(10,12,9,.56) 48%, rgba(10,12,9,.2) 100%), linear-gradient(0deg, rgba(10,12,9,.78), transparent 55%); }
 .page-hero__content { position: relative; z-index: 1; padding-top: 10rem; padding-bottom: clamp(4rem, 8vw, 7rem); }
 .page-hero__content h1 { max-width: 1080px; margin-bottom: 1.4rem; }
 .page-hero__content p { max-width: 670px; margin-bottom: 0; color: rgba(255,255,255,.76); font-size: clamp(1rem, 1.5vw, 1.22rem); }
-.breadcrumbs { margin-bottom: 1.4rem; color: rgba(255,255,255,.66); font-size: .78rem; }
+.breadcrumbs { margin-bottom: 1.4rem; color: rgba(255,255,255,.8); font-size: .78rem; }
 .breadcrumbs a:hover { color: var(--brand); }
 
 /* Изходно състояние за анимациите в src/scripts/motion.ts. Без класа .motion всичко е видимо. */
@@ -96,16 +101,20 @@ p { max-width: 70ch; }
 @media (max-width: 900px) {
   :root { --section: clamp(4.5rem, 13vw, 7rem); }
   .page-hero { min-height: 68vh; }
-  .mobile-actions { position: fixed; z-index: 900; right: .8rem; bottom: .8rem; left: .8rem; display: grid; grid-template-columns: 1fr 1.35fr; gap: .5rem; padding: .5rem; background: rgba(21,23,19,.94); backdrop-filter: blur(10px); }
-  .mobile-actions .btn { min-height: 48px; padding-inline: .6rem; font-size: .68rem; }
-  body { padding-bottom: 4.7rem; }
+  .mobile-actions { position: fixed; z-index: 900; right: .8rem; bottom: .8rem; left: .8rem; display: grid; grid-template-columns: 1fr 1.35fr; gap: .5rem; padding: .5rem; background: rgba(21,23,19,.94); backdrop-filter: blur(10px); transition: transform .35s var(--ease), visibility .35s; }
+  .mobile-actions.is-away { visibility: hidden; transform: translateY(calc(100% + .8rem)); }
+  .mobile-actions .btn { min-height: 48px; padding-inline: .6rem; font-size: .68rem; white-space: nowrap; }
+  .mobile-actions .btn::after { display: none; }
 }
 
 @media (max-width: 600px) {
   :root { --pad: 1.15rem; }
-  h1 { font-size: clamp(2.55rem, 13vw, 4rem); }
+  h1 { font-size: clamp(2.4rem, 12.5vw, 4rem); }
   h2 { font-size: clamp(2rem, 10vw, 3.1rem); }
-  .page-hero__media::after { background: linear-gradient(90deg, rgba(10,12,9,.88), rgba(10,12,9,.45)), linear-gradient(0deg, rgba(10,12,9,.88), transparent 65%); }
+  /* „Поверителност“ и „транспортираме“ са по-широки от екрана в обичайния размер. */
+  h1.long-word { font-size: min(9.8vw, 4rem); }
+  h2.long-word { font-size: min(8.9vw, 3.1rem); }
+  .page-hero__media::after { background: var(--hero-top), linear-gradient(90deg, rgba(10,12,9,.88), rgba(10,12,9,.56)), linear-gradient(0deg, rgba(10,12,9,.88), transparent 65%); }
   .btn { width: 100%; }
 }
 

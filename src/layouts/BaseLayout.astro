@@ -58,12 +58,13 @@ const imageUrl = image.startsWith('http') ? image : `${SITE_URL}${image}`;
     <Header />
     <main id="main-content"><slot /></main>
     <Footer />
-    <div class="mobile-actions" aria-label="Бързи действия" data-testid="mobile-action-bar">
+    <div class:list={['mobile-actions', Astro.url.pathname === '/' && 'is-away']} aria-label="Бързи действия" data-testid="mobile-action-bar">
       <a class="btn btn-outline" href={contact.phoneHref} data-testid="mobile-call-button">Обадете се</a>
       <a class="btn btn-primary" href="/kontakti#zapitvane" data-testid="mobile-quote-button">Поискайте оферта</a>
     </div>
     <script>
       import '../scripts/motion';
+      import '../scripts/action-bar';
     </script>
   </body>
 </html>

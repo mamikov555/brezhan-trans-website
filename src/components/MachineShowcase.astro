@@ -95,13 +95,14 @@ const visibleMachines = limit ? machines.slice(0, limit) : machines;
   .machine-panel__image { position: relative; overflow: hidden; }
   .machine-panel__image img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
   .machine-panel:hover img { transform: scale(1.035); }
-  .machine-panel__image > span { position: absolute; top: 1rem; left: 1rem; color: var(--brand); font-family: var(--font-heading); font-size: clamp(3rem, 7vw, 7rem); font-weight: 900; line-height: 1; mix-blend-mode: screen; }
+  .machine-panel__image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(150deg, rgba(10,12,9,.8), rgba(10,12,9,.62) 22%, transparent 60%); pointer-events: none; }
+  .machine-panel__image > span { position: absolute; z-index: 1; top: 1rem; left: 1rem; color: var(--brand); font-family: var(--font-heading); font-size: clamp(3rem, 7vw, 7rem); font-weight: 900; line-height: 1; }
   .machine-panel__content { align-self: end; padding: clamp(1.5rem, 4vw, 3rem); }
   .machine-panel__content .technical { color: var(--brand); }
   .machine-panel__content h3 { margin: 1rem 0; }
   .machine-panel__content p { color: rgba(255,255,255,.62); }
   .machine-panel__content > div { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.5rem; }
   .machine-panel__content > div span { padding: .35rem .55rem; border: 1px solid var(--line-light); color: rgba(255,255,255,.72); font-size: .72rem; }
-  @media (max-width: 900px) { .machine-panel { flex-basis: 86vw; grid-template-columns: 1fr; } .machine-panel__image { aspect-ratio: 16 / 10; } }
+  @media (max-width: 900px) { .machine-panel { flex-basis: 86vw; grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .machine-panel__image { aspect-ratio: 16 / 10; } .machine-panel__content { align-self: start; } }
   @media (max-width: 600px) { .machine-heading { display: block; } .machine-heading .text-link { display: none; } .machine-panel { min-height: 0; } }
 </style>

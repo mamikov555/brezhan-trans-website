@@ -52,18 +52,18 @@ const relatedService = services.find((service) => service.href === project.servi
     <div class="container result-grid reveal" data-reveal="text">
       <span class="technical">Резултат / {project.location}</span>
       <h2>Дейностите са изпълнени в <span class="accent">описания обхват</span></h2>
-      <p>Не публикуваме непотвърдени количества, срокове или резултати. За подобен обект изпратете местоположение и кратко описание.</p>
+      <p>За подобен обект изпратете местоположение и кратко описание.</p>
       {relatedService && <a class="btn btn-primary" href={relatedService.href} data-testid="project-related-service-link">Вижте {relatedService.title.toLowerCase()}</a>}
     </div>
   </section>
 
-  <CTASection image={project.image} title="Имате подобен обект?" text="Кажете къде е и какво трябва да се направи. Ще уточним техниката и ще ви дадем оферта." />
+  <CTASection title="Имате подобен обект?" text="Кажете къде е и какво трябва да се направи. Ще уточним техниката и ще ви дадем оферта." />
 </BaseLayout>
 
 <style>
   .project-overview { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(3rem, 8vw, 8rem); }
   .project-scope { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-  .project-scope .technical { color: var(--brand-deep); }
+  .project-scope .technical { color: var(--brand-text); }
   .project-scope ul { margin-top: 1rem; }
   .project-scope li { padding: .9rem 0; border-bottom: 1px solid var(--line); font-family: var(--font-heading); font-weight: 700; }
   .project-gallery { display: grid; grid-template-columns: 1.25fr .75fr; grid-template-rows: 1fr 1fr; gap: .7rem; padding: .7rem; background: var(--ink); }

@@ -6,7 +6,7 @@ import ProjectGrid from '../components/ProjectGrid.astro';
 import CTASection from '../components/CTASection.astro';
 ---
 
-<BaseLayout title="Багери, Bobcat и самосвали | Брежан Транс" description="Техниката на Брежан Транс: 17-тонен колесен багер, мини багер 2.5 t, Bobcat 873, самосвали Scania, MAN и комбинирани багери." image="/images/Equipment/SamosvaliScania.jpg">
+<BaseLayout title="Багери, Bobcat и самосвали | Брежан Транс" description="Техниката на Брежан Транс: 17-тонен колесен багер, мини багер 2.5 тона, Bobcat 873, самосвали Scania, MAN и комбинирани багери." image="/images/Equipment/SamosvaliScania.jpg">
   <PageHero eyebrow="Техника" title="Нашата техника" intro="Избираме машината според вида работа, достъпа до обекта, терена и необходимия транспорт." image="/images/Equipment/SamosvaliScania.jpg" />
   <MachineShowcase heading="Машинен парк" showAllLink={false} />
   <section class="section machine-choice" data-testid="machine-choice-section">
@@ -18,14 +18,14 @@ import CTASection from '../components/CTASection.astro';
       </div>
       <div class="choice-list reveal" data-reveal="items">
         <article data-testid="machine-choice-heavy"><span>Тежки изкопи</span><h3>Тежък изкоп и голям терен</h3><p>17-тонен колесен багер и самосвали за извозване или насип.</p></article>
-        <article data-testid="machine-choice-tight"><span>Ограничен достъп</span><h3>Тесен достъп и комуникации</h3><p>Мини багер 2.5 t за канали, ВиК, електрически трасета и малки обекти.</p></article>
+        <article data-testid="machine-choice-tight"><span>Ограничен достъп</span><h3>Тесен достъп и комуникации</h3><p>Мини багер 2.5 тона за канали, ВиК, електрически трасета и малки обекти.</p></article>
         <article data-testid="machine-choice-loading"><span>Товарене</span><h3>Товарене и разстилане</h3><p>Bobcat 873 или комбиниран багер според материала и пространството.</p></article>
         <article data-testid="machine-choice-transport"><span>Транспорт</span><h3>Материал и земни маси</h3><p>Самосвали, MAN и по-малки автомобили според количеството и достъпа.</p></article>
       </div>
     </div>
   </section>
-  <ProjectGrid limit={3} />
-  <CTASection image="/images/Services/Izkop-1.jpg" title="Трябва ви машина на обекта?" text="Кажете къде е обектът, каква е работата и за кога ви трябва машината. Останалото ще уточним заедно." button="Заявете техника" />
+  <ProjectGrid limit={4} />
+  <CTASection image="/images/HeroSection/hero-bg.jpg" title="Трябва ви машина на обекта?" text="Кажете къде е обектът, каква е работата и за кога ви трябва машината. Останалото ще уточним заедно." button="Заявете техника" />
 </BaseLayout>
 
 <style>
@@ -34,7 +34,7 @@ import CTASection from '../components/CTASection.astro';
   .choice-grid .section-heading { position: sticky; top: 8rem; align-self: start; }
   .choice-list { border-top: 1px solid var(--line); }
   .choice-list article { display: grid; grid-template-columns: 10rem 1fr; gap: 0 1rem; align-items: baseline; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
-  .choice-list article > span { color: var(--brand-deep); font-family: var(--font-heading); font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
+  .choice-list article > span { color: var(--brand-text); font-family: var(--font-heading); font-size: .68rem; font-weight: 800; letter-spacing: .1em; }
   .choice-list h3 { grid-column: 2; margin: 0 0 .55rem; }
   .choice-list p { grid-column: 2; margin: 0; color: var(--muted); }
   @media (max-width: 800px) { .choice-grid { grid-template-columns: 1fr; } .choice-grid .section-heading { position: static; } }

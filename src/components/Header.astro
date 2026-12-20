@@ -13,7 +13,7 @@ const nav = [
 <header class="site-header" id="site-header" data-testid="site-header">
   <div class="header-inner">
     <a class="brand" href="/" aria-label="Брежан Транс, начало" data-testid="header-logo-link">
-      <img src="/images/Logo/BrezhanLogo-removebg-preview.png" alt="Брежан Транс" width="420" height="113" />
+      <img src="/images/web/logo.png" alt="Брежан Транс" width="420" height="128" />
     </a>
 
     <nav class="desktop-nav" aria-label="Основна навигация" data-testid="desktop-navigation">
@@ -105,15 +105,16 @@ const nav = [
   .nav-link { position: relative; padding-block: 2rem; font-family: var(--font-heading); font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
   .nav-link::after { content: ''; position: absolute; right: 0; bottom: 1.45rem; left: 0; height: 2px; background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
   .nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
-  .services-nav { position: static; }
+  .services-nav { display: flex; }
+  .services-nav .nav-link span { line-height: 0; }
   .mega-menu { position: absolute; top: 100%; right: 0; left: 0; display: grid; grid-template-columns: .7fr 2fr .75fr; gap: 2.5rem; padding: 2.5rem var(--pad); background: var(--paper); color: var(--ink); border-bottom: 4px solid var(--brand); opacity: 0; visibility: hidden; transform: translateY(-10px); transition: opacity .35s ease, transform .35s var(--ease), visibility .35s; }
   .services-nav:hover .mega-menu, .services-nav:focus-within .mega-menu { opacity: 1; visibility: visible; transform: none; }
   .mega-menu__intro { padding-right: 2rem; border-right: 1px solid var(--line); }
   .mega-menu__intro p { margin-top: 1rem; color: var(--muted); }
   .mega-menu__links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
-  .mega-menu__links a { display: grid; grid-template-columns: 2.2rem 1fr; align-content: center; padding: 1rem 0; border-bottom: 1px solid var(--line); transition: padding-left .3s var(--ease); }
+  .mega-menu__links a { display: grid; grid-template-columns: 2.2rem 1fr; align-content: start; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--line); transition: padding-left .3s var(--ease); }
   .mega-menu__links a:hover { padding-left: .65rem; }
-  .mega-menu__links span { color: var(--brand-deep); font-family: var(--font-heading); font-size: .72rem; font-weight: 800; }
+  .mega-menu__links span { color: var(--brand-text); font-family: var(--font-heading); font-size: .72rem; font-weight: 800; }
   .mega-menu__links strong { font-family: var(--font-heading); }
   .mega-menu__links small { grid-column: 2; color: var(--muted); }
   .mega-menu > img { width: 100%; height: 200px; object-fit: cover; }
