@@ -7,33 +7,34 @@ export const contact = {
   facebook: 'https://www.facebook.com/brezhantrans',
 };
 
+// imageFocus: коя част от снимката остава видима в тесния панел (0 = ляво, 1 = дясно).
 export const services = [
   {
     slug: 'dostavka-na-materiali',
     number: '01',
     title: 'Инертни материали',
     short: 'Пясък, хумус, фракция, баластра, филц и скална маса с доставка до обекта.',
-    image: '/images/Services/DostavkaFiltsFraktsia-1.jpg',
+    image: '/images/Services/HumusDostavka.jpg',
+    imageFocus: 0.35,
     href: '/uslugi/dostavka-na-materiali',
-    tags: ['Пясък', 'Хумус', 'Фракция', 'Скална маса', 'Филц'],
   },
   {
     slug: 'zemekopni-raboti',
     number: '02',
     title: 'Земекопни работи',
     short: 'Изкопи, насипи, канали, подготовка на терени, събаряне и извозване.',
-    image: '/images/Services/Izkop-1.jpg',
+    image: '/images/Services/panel-izkop.jpg',
+    imageFocus: 0.82,
     href: '/uslugi/zemekopni-raboti',
-    tags: ['Основи', 'Канали', 'Насипи', 'Терени', 'Извозване'],
   },
   {
     slug: 'transport-i-logistika',
     number: '03',
     title: 'Транспорт',
     short: 'Транспорт на материали, земни маси и товари със самосвали, камиони и по-малки автомобили.',
-    image: '/images/Equipment/ScaniaSamosval.jpg',
+    image: '/images/Services/panel-samosval.jpg',
+    imageFocus: 0.94,
     href: '/uslugi/transport-i-logistika',
-    tags: ['Самосвали', '15 m³', 'Земни маси', 'Материали', 'До 3.5 t'],
   },
   {
     slug: 'selskostopanski-uslugi',
@@ -41,8 +42,8 @@ export const services = [
     title: 'Селскостопански доставки',
     short: 'Поръчка, натоварване и доставка на пивоварна каша до животновъдни ферми.',
     image: '/images/Services/Доставка на пивоварна каша-1.jpg',
+    imageFocus: 0.68,
     href: '/uslugi/selskostopanski-uslugi',
-    tags: ['Пивоварна каша', 'Ферми', 'Натоварване', 'Редовни доставки'],
   },
 ];
 
