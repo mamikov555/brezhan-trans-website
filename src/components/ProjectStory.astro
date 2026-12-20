@@ -1,0 +1,109 @@
+---
+// Подредба по идея на „Sticky Scroll Reveal“ от 21st.dev (Aceternity UI, MIT), написана наново без React.
+// На компютър текстът на обектите върви, а снимките до него стоят и се сменят с него (src/scripts/motion.ts).
+// На телефон, без JavaScript и при намалено движение всеки обект е карта със своята снимка.
+import { projects } from '../data/site';
+
+// Коя снимка от галерията на обекта е голямата и коя малката.
+const picks: Record<string, [number, number]> = {
+  'izkop-zhilishtna-sgrada-blagoevgrad': [0, 2],
+  'skalna-masa-tunel-zheleznitsa': [1, 0],
+  'nasip-metan-stantsiya': [1, 2],
+  'sabarjane-gradski-obekt': [2, 0],
+};
+const steps = projects.slice(0, 4).map((project) => ({
+  ...project,
+  href: `/proekti/${project.slug}`,
+  photos: (picks[project.slug] ?? [0, 1]).map((index) => project.gallery[index]),
+}));
+---
+
+<section class="section story" data-story data-testid="projects-section">
+  <div class="container story-heading">
+    <div class="section-heading reveal" data-reveal="text">
+      <span class="eyebrow">Проекти</span>
+      <h2 data-testid="projects-title">Част от изпълнените <span class="accent">ни обекти</span></h2>
+      <p>Изкопи, доставки на материали, подготовка на терени и транспорт в Благоевград и региона.</p>
+    </div>
+    <a class="text-link reveal" href="/proekti" data-testid="projects-all-link">Всички проекти</a>
+  </div>
+
+  <div class="container story-body">
+    <ol class="story-steps" data-testid="projects-grid">
+      {steps.map((project, index) => (
+        <li class="story-step">
+          <article class="story-card reveal" data-testid={`project-card-${project.slug}`}>
+            <span class="story-meta"><b>{String(index + 1).padStart(2, '0')}</b>{project.location}</span>
+            <h3>{project.title}</h3>
+            <p>{project.summary}</p>
+            <ul class="story-tags">{project.performed.map((item) => <li>{item}</li>)}</ul>
+            <a class="story-link" href={project.href} data-testid={`project-${project.slug}-link`}>
+              <img src={project.photos[0]} alt={`${project.title}, ${project.location}`} loading="lazy" width="1000" height="750" />
+              <span class="text-link">Виж проекта</span>
+            </a>
+          </article>
+        </li>
+      ))}
+    </ol>
+    <div class="story-stage" aria-hidden="true">
+      {steps.map((project) => (
+        <a class="story-photos" href={project.href} tabindex="-1">
+          {project.photos.map((photo) => <span><img src={photo} alt="" loading="lazy" width="1000" height="750" /></span>)}
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .story { background: var(--paper-2); }
+  .story-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
+  .story-heading > .text-link { margin-bottom: clamp(3rem, 6vw, 5rem); white-space: nowrap; }
+
+  .story-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(19rem, 34%)), 1fr)); gap: clamp(3.5rem, 6vw, 5rem) clamp(1.5rem, 4vw, 4rem); }
+  .story-card { display: flex; flex-direction: column; height: 100%; }
+  .story-meta { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; color: var(--brand-text); font-family: var(--font-heading); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  .story-meta b { padding: .3rem .5rem; background: var(--brand); color: var(--ink); letter-spacing: 0; line-height: 1; }
+  .story-card h3 { margin-bottom: .8rem; font-size: clamp(1.5rem, 2.6vw, 2.5rem); text-wrap: balance; }
+  .story-card p { margin-bottom: 1.2rem; color: var(--muted); }
+  .story-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.5rem; }
+  .story-tags li { padding: .4rem .7rem; border: 1px solid var(--line); font-family: var(--font-heading); font-size: .72rem; font-weight: 700; line-height: 1.3; }
+  .story-link { display: block; margin-top: auto; }
+  .story-link img { width: 100%; margin-bottom: 1.1rem; aspect-ratio: 4 / 3; object-fit: cover; }
+  .story-link .text-link::before { content: none; }
+  .story-link:hover .text-link::after { transform: translateX(6px); }
+  .story-stage { display: none; }
+
+  @media (min-width: 901px) and (min-height: 640px) {
+    :global(.motion) .story-body {
+      --gap: clamp(3rem, 7vw, 6.5rem);
+      --wide: calc((min(var(--container), 100vw - var(--pad) * 2) - var(--gap)) * .62);
+      --tall: calc(var(--wide) * .69);
+      display: grid; grid-template-columns: minmax(0, 1fr) var(--wide); gap: var(--gap);
+    }
+    :global(.motion) .story-steps { display: block; }
+    :global(.motion) .story-step { min-height: 64vh; transition: opacity .45s ease; }
+    :global(.motion) .story-step:last-child { min-height: var(--tall); }
+    :global(.motion) .story-step:not(.is-active, :focus-within) { opacity: .5; }
+    :global(.motion) .story-card { height: auto; }
+    :global(.motion) .story-link { display: inline-block; }
+    :global(.motion) .story-link img { display: none; }
+    :global(.motion) .story-link .text-link::before { content: ''; }
+
+    /* Снимките стоят по средата между менюто и долния край на екрана. */
+    :global(.motion) .story-stage { position: sticky; top: max(6rem, calc((100vh + 76px - var(--tall)) / 2)); display: block; height: var(--tall); }
+    .story-photos { position: absolute; inset: 0; pointer-events: none; }
+    .story-photos span { position: absolute; overflow: hidden; aspect-ratio: 4 / 3; clip-path: inset(100% 0 0); pointer-events: auto; transition: clip-path 1s var(--ease); }
+    .story-photos span:first-child { top: 0; left: 0; width: 76%; }
+    .story-photos span:last-child { right: 0; bottom: 0; width: 42%; border: clamp(.5rem, .8vw, .75rem) solid var(--paper-2); transition-delay: .12s; }
+    .story-photos img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); transition: transform 1.5s var(--ease), scale .75s var(--ease); }
+    .story-photos.is-shown span { clip-path: inset(0); }
+    .story-photos.is-shown img { transform: none; }
+    .story-photos:hover img { scale: 1.04; }
+  }
+
+  @media (max-width: 580px) {
+    .story-heading { display: block; }
+    .story-heading > .text-link { display: none; }
+  }
+</style>

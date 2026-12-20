@@ -12,6 +12,7 @@
  *   data-hero / data-hero-media            начална анимация и паралакс на главната снимка
  *   data-steps                             линия между стъпките, която се запълва при скрол
  *   data-expand                            снимка, която се отваря до цял размер при скрол
+ *   data-story                             снимките на обектите се сменят с текста до тях
  */
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -123,6 +124,31 @@ function expandingImages() {
   });
 }
 
+/** Проектите на началната страница: до текста стоят снимките на обекта, който се чете. */
+function projectStory() {
+  const story = document.querySelector<HTMLElement>('[data-story]');
+  const stage = story?.querySelector<HTMLElement>('.story-stage');
+  if (!story || !stage) return;
+  const items = gsap.utils.toArray<HTMLElement>('.story-step', story);
+  const photos = [...stage.children];
+  const show = (active: number) => {
+    items.forEach((item, index) => item.classList.toggle('is-active', index === active));
+    photos.forEach((photo, index) => photo.classList.toggle('is-shown', index <= active));
+  };
+  items.forEach((item, index) => {
+    ScrollTrigger.create({ trigger: item, start: index ? 'top 55%' : 'top 88%', onEnter: () => show(index), onLeaveBack: () => show(Math.max(0, index - 1)) });
+  });
+  // На телефон всяка снимка е под своя текст и се открива, щом стигне до екрана.
+  gsap.utils.toArray<HTMLElement>('.story-link img', story).forEach((image) => {
+    gsap.from(image, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1, ease: EASE, clearProps: 'clipPath', scrollTrigger: { trigger: image, start: 'top 82%', once: true } });
+  });
+  // Докато са скрити, браузърът не ги брои за видими и би ги заредил чак при показването.
+  const load = () => {
+    story.querySelectorAll('img').forEach((image) => image.offsetParent && (image.loading = 'eager'));
+  };
+  ScrollTrigger.create({ trigger: story, start: 'top 250%', onEnter: load, onRefresh: ({ isActive }) => isActive && load() });
+}
+
 /** Филтрите на /proekti сами скриват обектите; тук само се появяват плавно останалите. */
 function projectFilters() {
   const filters = document.querySelector('.project-filters');
@@ -160,6 +186,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     reveals();
     steps();
     expandingImages();
+    projectStory();
     const stopFilters = projectFilters();
     const stopRefresh = refreshOnLayoutChange();
     return () => {
