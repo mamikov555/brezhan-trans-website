@@ -16,13 +16,15 @@ const steps = [
       <p>Работим основно в региона. За по-отдалечени обекти се свържете с нас, за да уточним дали можем да поемем заявката.</p>
       <a class="text-link" href="/kontakti#zapitvane" data-testid="service-area-quote-link">Изпратете запитване</a>
     </div>
-    <div class="process-list reveal">
-      <span class="eyebrow">Как започваме</span>
-      {steps.map(([number, title, text]) => (
-        <div class="process-step" data-testid={`process-step-${number}`}>
-          <span>{number}</span><div><h3>{title}</h3><p>{text}</p></div>
-        </div>
-      ))}
+    <div class="process-list">
+      <span class="eyebrow reveal">Как започваме</span>
+      <ol class="steps-rail reveal" data-reveal="items" data-steps>
+        {steps.map(([number, title, text]) => (
+          <li class="process-step" data-testid={`process-step-${number}`}>
+            <span>{number}</span><div><h3>{title}</h3><p>{text}</p></div>
+          </li>
+        ))}
+      </ol>
     </div>
   </div>
 </section>
@@ -44,7 +46,7 @@ const steps = [
   .area-visual a { color: var(--brand); }
   .process-list { border-top: 1px solid var(--line); }
   .process-list > .eyebrow { margin: 1.5rem 0 1rem; }
-  .process-step { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+  .process-step { display: grid; grid-template-columns: 2.2rem 1fr; gap: 1rem; padding: 1.25rem 0 1.75rem; }
   .process-step > span { color: var(--brand-deep); font-family: var(--font-heading); font-size: .72rem; font-weight: 800; }
   .process-step h3 { margin-bottom: .55rem; font-size: 1.2rem; }
   .process-step p { margin: 0; color: var(--muted); }

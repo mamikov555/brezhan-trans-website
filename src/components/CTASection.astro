@@ -8,15 +8,15 @@ interface Props {
 }
 const {
   image = '/images/HeroSection/hero-bg-3.jpg',
-  title = 'Имате нужда от техника, материал или транспорт?',
-  text = 'Изпратете местоположението на обекта и кратко описание на работата. Ще се свържем с вас, за да уточним подробностите.',
+  title = 'Имате обект? Да го обсъдим.',
+  text = 'Обадете се или ни пишете къде е обектът и какво трябва да се направи. Ще уточним техниката и ще ви дадем оферта.',
   button = 'Поискайте оферта',
 } = Astro.props;
 ---
 
 <section class="closing-cta" data-testid="closing-cta-section">
-  <div class="closing-cta__image"><img src={image} alt="Техника на Брежан Транс на работен обект" loading="lazy" width="1200" height="800" /></div>
-  <div class="closing-cta__content reveal">
+  <div class="closing-cta__image" data-expand><img src={image} alt="Техника на Брежан Транс на работен обект" loading="lazy" width="1200" height="800" /></div>
+  <div class="closing-cta__content reveal" data-reveal="text">
     <h2 data-testid="closing-cta-title">{title}</h2>
     <p data-testid="closing-cta-text">{text}</p>
     <div class="closing-cta__actions">
@@ -27,13 +27,13 @@ const {
 </section>
 
 <style>
-  .closing-cta { min-height: 680px; display: grid; grid-template-columns: 1.1fr .9fr; background: var(--ink); color: var(--white); }
+  .closing-cta { min-height: 600px; display: grid; grid-template-columns: 1.1fr .9fr; background: var(--ink); color: var(--white); }
   .closing-cta__image { min-height: 100%; overflow: hidden; }
   .closing-cta__image img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 1.2s var(--ease); }
   .closing-cta:hover .closing-cta__image img { transform: scale(1.025); }
-  .closing-cta__content { align-self: center; padding: clamp(3rem, 8vw, 8rem); }
-  .closing-cta__content h2 { max-width: 760px; }
-  .closing-cta__content p { margin: 1.5rem 0 2.25rem; color: rgba(255,255,255,.67); font-size: 1.05rem; }
+  .closing-cta__content { align-self: center; padding: clamp(3rem, 6vw, 6.5rem) clamp(1.25rem, 5vw, 6rem); }
+  .closing-cta__content h2 { max-width: 16ch; font-size: clamp(2rem, 3.6vw, 3.6rem); text-wrap: balance; }
+  .closing-cta__content p { max-width: 46ch; margin: 1.4rem 0 2.1rem; color: rgba(255,255,255,.76); font-size: 1.1rem; text-wrap: pretty; }
   .closing-cta__actions { display: flex; gap: .8rem; flex-wrap: wrap; }
-  @media (max-width: 900px) { .closing-cta { grid-template-columns: 1fr; } .closing-cta__image { aspect-ratio: 16 / 10; } }
+  @media (max-width: 900px) { .closing-cta { grid-template-columns: 1fr; } .closing-cta__image { aspect-ratio: 16 / 10; } .closing-cta__content { width: 100%; padding: clamp(3rem, 9vw, 5rem) var(--pad); } }
 </style>

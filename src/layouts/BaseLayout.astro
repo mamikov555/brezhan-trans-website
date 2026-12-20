@@ -45,6 +45,13 @@ const imageUrl = image.startsWith('http') ? image : `${SITE_URL}${image}`;
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      // Скрива елементите за появяване само ако движението е желано; без motion.ts ги връща след 2.5 s.
+      if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('motion');
+        window.motionFallback = window.setTimeout(() => document.documentElement.classList.remove('motion'), 2500);
+      }
+    </script>
     <slot name="head" />
   </head>
   <body>
@@ -56,20 +63,7 @@ const imageUrl = image.startsWith('http') ? image : `${SITE_URL}${image}`;
       <a class="btn btn-primary" href="/kontakti#zapitvane" data-testid="mobile-quote-button">Поискайте оферта</a>
     </div>
     <script>
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduced) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: '0px 0px -30px' });
-        document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
-      } else {
-        document.querySelectorAll('.reveal').forEach((element) => element.classList.add('is-visible'));
-      }
+      import '../scripts/motion';
     </script>
   </body>
 </html>

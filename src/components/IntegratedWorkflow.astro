@@ -4,12 +4,12 @@ import { workflow } from '../data/site';
 
 <section class="section workflow section-dark" data-testid="integrated-workflow-section">
   <div class="container">
-    <div class="section-heading reveal">
+    <div class="section-heading reveal" data-reveal="text">
       <span class="eyebrow">Комплексна работа</span>
       <h2 data-testid="workflow-title">Един обект. <span class="accent">Един изпълнител.</span></h2>
       <p>Можем да поемем доставката, товаренето, транспорта, изкопа и извозването, без да търсите отделна фирма за всяка дейност.</p>
     </div>
-    <ol class="workflow-track reveal">
+    <ol class="workflow-track steps-rail reveal" data-reveal="items" data-steps>
       {workflow.map((step, index) => (
         <li data-testid={`workflow-step-${index + 1}`}>
           <span class="workflow-number">0{index + 1}</span>
@@ -23,16 +23,19 @@ import { workflow } from '../data/site';
 <style>
   .workflow { position: relative; overflow: hidden; }
   .workflow-track { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, 1fr); border-block: 1px solid var(--line-light); }
-  .workflow-track::before { content: ''; position: absolute; top: 50%; right: 0; left: 0; height: 2px; background: linear-gradient(90deg, var(--brand) 0 84%, rgba(255,255,255,.2) 84%); transform: translateY(-50%); }
-  .workflow-track li { position: relative; min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem 1rem 1.5rem 0; }
-  .workflow-track li::after { content: ''; position: absolute; z-index: 2; top: calc(50% - 6px); left: 0; width: 12px; height: 12px; border: 3px solid var(--ink); background: var(--brand); }
+  .workflow-track li { min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; padding: 1.5rem 1rem 1.5rem 0; }
   .workflow-number { color: var(--brand); font-family: var(--font-heading); font-size: .72rem; font-weight: 800; letter-spacing: .12em; }
-  .workflow-track strong { max-width: 150px; font-family: var(--font-heading); font-size: clamp(.9rem, 1.25vw, 1.15rem); }
+  .workflow-track strong { max-width: 150px; font-family: var(--font-heading); font-size: clamp(.9rem, 1.25vw, 1.15rem); transition: opacity .4s ease; }
+  :global(.motion) .workflow-track li:not(.is-on) strong { opacity: .6; }
+  @media (min-width: 851px) {
+    .workflow-track { padding-left: 0; }
+    .workflow-track li::before { top: calc(50% - 1px); left: 0; width: 100%; height: 2px; background-size: calc(var(--fill, 1) * 100%) 100%; }
+    .workflow-track li:last-child::before { display: block; background-image: none; }
+    .workflow-track li::after { top: calc(50% - 6px); left: 0; }
+  }
   @media (max-width: 850px) {
-    .workflow-track { grid-template-columns: 1fr; border: 0; padding-left: 2.3rem; }
-    .workflow-track::before { top: 0; bottom: 0; left: .35rem; width: 2px; height: auto; background: linear-gradient(var(--brand) 0 84%, rgba(255,255,255,.2) 84%); transform: none; }
+    .workflow-track { --rail-y: 1.7rem; grid-template-columns: 1fr; border: 0; }
     .workflow-track li { min-height: 0; padding: 1rem 0; border-bottom: 1px solid var(--line-light); }
-    .workflow-track li::after { top: 1.35rem; left: -2.3rem; }
     .workflow-track strong { max-width: none; margin-top: .4rem; }
   }
 </style>

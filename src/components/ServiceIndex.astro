@@ -4,13 +4,13 @@ import { services } from '../data/site';
 
 <section class="section service-index" data-testid="service-index-section">
   <div class="container">
-    <div class="section-heading reveal">
+    <div class="section-heading reveal" data-reveal="text">
       <span class="eyebrow">Основни услуги</span>
       <h2 data-testid="service-index-title">Какво можем <span class="accent">да поемем</span></h2>
       <p>Изберете услуга, за да видите каква техника използваме и какво можем да организираме за обекта.</p>
     </div>
     <div class="service-index__layout">
-      <div class="service-index__list reveal">
+      <div class="service-index__list reveal" data-reveal="items">
         {services.map((service, index) => (
           <a class:list={['service-row', index === 0 && 'active']} href={service.href} data-image={service.image} data-service-index={index} data-testid={`service-index-${service.slug}-link`}>
             <span class="service-row__number">{service.number}</span>

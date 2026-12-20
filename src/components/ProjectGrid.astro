@@ -9,13 +9,13 @@ const filters = ['Всички', 'Изкопи', 'Материали', 'Тран
 <section class="section projects-section" data-testid="projects-section">
   <div class="container">
     {!showFilters && (
-      <div class="projects-heading reveal">
-        <div class="section-heading">
+      <div class="projects-heading">
+        <div class="section-heading reveal" data-reveal="text">
           <span class="eyebrow">Проекти</span>
           <h2 data-testid="projects-title">Част от изпълнените <span class="accent">ни обекти</span></h2>
           <p>Изкопи, доставки на материали, подготовка на терени и транспорт в Благоевград и региона.</p>
         </div>
-        <a class="text-link" href="/proekti" data-testid="projects-all-link">Всички проекти</a>
+        <a class="text-link reveal" href="/proekti" data-testid="projects-all-link">Всички проекти</a>
       </div>
     )}
     {showFilters && (

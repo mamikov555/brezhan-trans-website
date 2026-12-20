@@ -12,12 +12,12 @@ const pageFaqs = serviceFaqs[slug] ?? faqs;
 
 <section class="section service-detail" data-testid="service-detail-section">
   <div class="container service-detail__grid">
-    <div class="section-heading reveal">
+    <div class="section-heading reveal" data-reveal="text">
       <span class="eyebrow">Какво включва</span>
       <h2 data-testid="service-detail-title">{service.itemsTitle}</h2>
       <p>{service.itemsIntro}</p>
     </div>
-    <div class="service-capabilities reveal">
+    <div class="service-capabilities reveal" data-reveal="items">
       {service.items.map((item: string[], index: number) => (
         <article data-testid={`service-capability-${index + 1}`}>
           <span>0{index + 1}</span><div><h3>{item[0]}</h3><p>{item[1]}</p></div>
@@ -30,10 +30,10 @@ const pageFaqs = serviceFaqs[slug] ?? faqs;
 <section class="section service-operation section-dark" data-testid="service-operation-section">
   <div class="container operation-grid">
     <div class="operation-image reveal"><img src={service.hero} alt={service.eyebrow} loading="lazy" width="1100" height="900" /></div>
-    <div class="operation-content reveal">
+    <div class="operation-content reveal" data-reveal="text">
       <span class="eyebrow">Организация на обекта</span>
       <h2>{service.processTitle}</h2>
-      <ol>{service.process.map((step: string, index: number) => <li data-testid={`service-process-step-${index + 1}`}><span>0{index + 1}</span>{step}</li>)}</ol>
+      <ol class="reveal" data-reveal="items">{service.process.map((step: string, index: number) => <li data-testid={`service-process-step-${index + 1}`}><span>0{index + 1}</span>{step}</li>)}</ol>
       <div class="equipment-line">
         <span class="technical">Подходяща техника</span>
         {service.equipment.map((item: string) => <span>{item}</span>)}
@@ -47,7 +47,7 @@ const pageFaqs = serviceFaqs[slug] ?? faqs;
   <section class="section related-project" data-testid="service-related-project">
     <div class="container related-grid">
       <a class="related-image reveal" href={`/proekti/${relatedProject.slug}`} data-testid="service-related-project-image-link"><img src={relatedProject.image} alt={relatedProject.title} loading="lazy" width="1200" height="800" /></a>
-      <div class="related-content reveal">
+      <div class="related-content reveal" data-reveal="text">
         <span class="eyebrow">Изпълнен обект / {relatedProject.location}</span>
         <h2>{relatedProject.title}</h2>
         <p>{relatedProject.summary}</p>
@@ -58,7 +58,7 @@ const pageFaqs = serviceFaqs[slug] ?? faqs;
 )}
 
 <FAQ faqs={pageFaqs} />
-<CTASection image={service.hero} button={service.cta} />
+<CTASection image={service.hero} title={service.closing.title} text={service.closing.text} button={service.cta} />
 
 <style>
   .service-detail__grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(3rem, 8vw, 8rem); }

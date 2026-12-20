@@ -9,7 +9,7 @@ import CTASection from '../components/CTASection.astro';
   <PageHero eyebrow="За нас" title="Работата ни се вижда на терена." intro="От 2007 г. работим с техника, материали и транспорт по обекти в Благоевград и региона." image="/images/HeroSection/hero-bg-2.jpg" />
   <section class="section about-story" data-testid="about-story-section">
     <div class="container story-grid">
-      <div class="story-copy reveal">
+      <div class="story-copy reveal" data-reveal="text">
         <span class="eyebrow">Брежан Транс / От 2007 г.</span>
         <h2 data-testid="about-story-title">Собствен <span class="accent">машинен парк</span></h2>
         <p>Брежан Транс е базирана в Благоевград. От 2007 г. работим в областта на транспорта, земекопните дейности и доставката на материали.</p>
@@ -21,8 +21,8 @@ import CTASection from '../components/CTASection.astro';
   </section>
   <section class="section about-facts section-paper" data-testid="about-facts-section">
     <div class="container facts-grid">
-      <div class="section-heading reveal"><span class="eyebrow">Как работим</span><h2>Организация <span class="accent">според обекта</span></h2></div>
-      <div class="facts-list reveal">
+      <div class="section-heading reveal" data-reveal="text"><span class="eyebrow">Как работим</span><h2>Организация <span class="accent">според обекта</span></h2></div>
+      <div class="facts-list reveal" data-reveal="items">
         <article data-testid="about-fact-own-fleet"><strong>01</strong><h3>Машинен парк</h3><p>Колесен и мини багер, Bobcat, комбинирани багери, самосвали, MAN и по-малки автомобили.</p></article>
         <article data-testid="about-fact-local"><strong>02</strong><h3>Работа в региона</h3><p>Обекти в градска среда, на хълмист и планински терен в Югозападна България.</p></article>
         <article data-testid="about-fact-clients"><strong>03</strong><h3>Фирми и частни клиенти</h3><p>От подготовка на частен терен до доставки и земекопни дейности за строителни обекти.</p></article>

@@ -11,12 +11,12 @@ import CTASection from '../components/CTASection.astro';
   <MachineShowcase heading="Машинен парк" showAllLink={false} />
   <section class="section machine-choice" data-testid="machine-choice-section">
     <div class="container choice-grid">
-      <div class="section-heading reveal">
+      <div class="section-heading reveal" data-reveal="text">
         <span class="eyebrow">Избор на машина</span>
         <h2 data-testid="machine-choice-title">Коя техника е подходяща <span class="accent">за обекта?</span></h2>
         <p>Кажете ни каква работа трябва да се извърши и какъв е достъпът. Ще преценим коя машина е подходяща.</p>
       </div>
-      <div class="choice-list reveal">
+      <div class="choice-list reveal" data-reveal="items">
         <article data-testid="machine-choice-heavy"><span>Тежки изкопи</span><h3>Тежък изкоп и голям терен</h3><p>17-тонен колесен багер и самосвали за извозване или насип.</p></article>
         <article data-testid="machine-choice-tight"><span>Ограничен достъп</span><h3>Тесен достъп и комуникации</h3><p>Мини багер 2.5 t за канали, ВиК, електрически трасета и малки обекти.</p></article>
         <article data-testid="machine-choice-loading"><span>Товарене</span><h3>Товарене и разстилане</h3><p>Bobcat 873 или комбиниран багер според материала и пространството.</p></article>
@@ -25,7 +25,7 @@ import CTASection from '../components/CTASection.astro';
     </div>
   </section>
   <ProjectGrid limit={3} />
-  <CTASection image="/images/Services/Izkop-1.jpg" title="Имате нужда от техника за обект?" text="Опишете каква работа трябва да се извърши и какъв е достъпът. Ще преценим коя машина е подходяща." button="Заявете техника" />
+  <CTASection image="/images/Services/Izkop-1.jpg" title="Трябва ви машина на обекта?" text="Кажете къде е обектът, каква е работата и за кога ви трябва машината. Останалото ще уточним заедно." button="Заявете техника" />
 </BaseLayout>
 
 <style>

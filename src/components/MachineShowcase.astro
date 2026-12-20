@@ -7,15 +7,15 @@ const visibleMachines = limit ? machines.slice(0, limit) : machines;
 ---
 
 <section class="section section-dark machine-section" data-testid="machine-showcase-section">
-  <div class="container machine-heading reveal">
-    <div class="section-heading">
+  <div class="container machine-heading">
+    <div class="section-heading reveal" data-reveal="text">
       <span class="eyebrow">Машинен парк</span>
       <h2 data-testid="machine-showcase-title">{heading}</h2>
       <p>Разполагаме с техника както за обекти с ограничен достъп, така и за тежки изкопи, товарене и транспорт.</p>
     </div>
-    {showAllLink && <a class="text-link" href="/tehnika" data-testid="machine-showcase-all-link">Цялата техника</a>}
+    {showAllLink && <a class="text-link reveal" href="/tehnika" data-testid="machine-showcase-all-link">Цялата техника</a>}
   </div>
-  <div class="machine-track" data-testid="machine-horizontal-gallery">
+  <div class="machine-track" role="region" aria-label="Галерия с техника" tabindex="0" data-testid="machine-horizontal-gallery">
     {visibleMachines.map((machine) => (
       <article class="machine-panel reveal" data-testid={`machine-${machine.number}`}>
         <div class="machine-panel__image">
@@ -31,14 +31,66 @@ const visibleMachines = limit ? machines.slice(0, limit) : machines;
       </article>
     ))}
   </div>
+  <div class="container machine-controls" data-testid="machine-controls" hidden>
+    <div class="machine-progress" aria-hidden="true"><span></span></div>
+    <button type="button" data-direction="-1" aria-label="Предишна машина" data-testid="machine-previous-button"><span aria-hidden="true">←</span></button>
+    <button type="button" data-direction="1" aria-label="Следваща машина" data-testid="machine-next-button"><span aria-hidden="true">→</span></button>
+  </div>
 </section>
+
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('.machine-section').forEach((section) => {
+    const track = section.querySelector<HTMLElement>('.machine-track');
+    const controls = section.querySelector<HTMLElement>('.machine-controls');
+    const bar = section.querySelector<HTMLElement>('.machine-progress span');
+    if (!track || !controls || !bar) return;
+    const panels = [...track.children] as HTMLElement[];
+    const buttons = [...controls.querySelectorAll('button')];
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      controls.hidden = max < 2;
+      bar.style.transform = `scaleX(${Math.min(1, (track.scrollLeft + track.clientWidth) / track.scrollWidth)})`;
+      // aria-disabled вместо disabled, за да не се губи фокусът от клавиатурата в края.
+      buttons.forEach((button) => {
+        const atEnd = button.dataset.direction === '1' ? track.scrollLeft >= max - 2 : track.scrollLeft <= 2;
+        button.setAttribute('aria-disabled', String(atEnd));
+      });
+    };
+
+    const move = (direction: number) => {
+      const offsets = panels.map((panel) => panel.offsetLeft - panels[0].offsetLeft);
+      const target = direction > 0
+        ? offsets.find((offset) => offset > track.scrollLeft + 4)
+        : offsets.filter((offset) => offset < track.scrollLeft - 4).pop();
+      if (target !== undefined) track.scrollTo({ left: target, behavior: reduced.matches ? 'auto' : 'smooth' });
+    };
+
+    section.classList.add('has-controls');
+    buttons.forEach((button) => button.addEventListener('click', () => move(Number(button.dataset.direction))));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+    update();
+  });
+</script>
 
 <style>
   .machine-section { overflow: hidden; }
   .machine-heading { display: flex; justify-content: space-between; gap: 2rem; align-items: end; }
   .machine-heading .section-heading { margin-bottom: 4rem; }
   .machine-heading .text-link { margin-bottom: 4rem; color: var(--brand); white-space: nowrap; }
-  .machine-track { display: flex; gap: 1.2rem; width: min(100%, 1700px); margin-left: max(var(--pad), calc((100vw - var(--container)) / 2)); padding-right: var(--pad); padding-bottom: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--brand) rgba(255,255,255,.1); }
+  .machine-track { display: flex; gap: 1.2rem; margin-left: max(var(--pad), calc((100vw - var(--container)) / 2)); padding-right: var(--pad); padding-bottom: 1.4rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--brand) rgba(255,255,255,.1); }
+  .has-controls .machine-track { padding-bottom: 0; scrollbar-width: none; }
+  .has-controls .machine-track::-webkit-scrollbar { display: none; }
+  .machine-controls { display: flex; align-items: center; gap: .6rem; margin-top: 1.6rem; }
+  .machine-controls[hidden] { display: none; }
+  .machine-progress { flex: 1; height: 2px; margin-right: 1.4rem; overflow: hidden; background: rgba(255,255,255,.2); }
+  .machine-progress span { display: block; height: 100%; background: var(--brand); transform: scaleX(0); transform-origin: left; }
+  .machine-controls button { width: 52px; height: 52px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line-light); border-radius: 2px; background: transparent; color: var(--white); font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; cursor: pointer; transition: background-color .25s ease, color .25s ease, border-color .25s ease, opacity .25s ease; }
+  .machine-controls button:hover { border-color: var(--brand); background: var(--brand); color: var(--ink); }
+  .machine-controls button[aria-disabled="true"] { border-color: var(--line-light); background: transparent; color: var(--white); opacity: .35; cursor: default; }
   .machine-panel { flex: 0 0 min(72vw, 850px); display: grid; grid-template-columns: 1.2fr .8fr; min-height: 520px; background: var(--ink-2); scroll-snap-align: start; }
   .machine-panel__image { position: relative; overflow: hidden; }
   .machine-panel__image img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }

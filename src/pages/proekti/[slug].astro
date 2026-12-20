@@ -26,7 +26,7 @@ const relatedService = services.find((service) => service.href === project.servi
 
   <section class="section project-detail" data-testid="project-detail-section">
     <div class="container project-overview">
-      <div class="section-heading reveal">
+      <div class="section-heading reveal" data-reveal="text">
         <span class="eyebrow">Задачата</span>
         <h2 data-testid="project-task-title">Какво беше <span class="accent">необходимо</span></h2>
         <p data-testid="project-summary">{project.summary}</p>
@@ -49,7 +49,7 @@ const relatedService = services.find((service) => service.href === project.servi
   </section>
 
   <section class="section result-section section-dark" data-testid="project-result-section">
-    <div class="container result-grid reveal">
+    <div class="container result-grid reveal" data-reveal="text">
       <span class="technical">Резултат / {project.location}</span>
       <h2>Дейностите са изпълнени в <span class="accent">описания обхват</span></h2>
       <p>Не публикуваме непотвърдени количества, срокове или резултати. За подобен обект изпратете местоположение и кратко описание.</p>
@@ -57,7 +57,7 @@ const relatedService = services.find((service) => service.href === project.servi
     </div>
   </section>
 
-  <CTASection image={project.image} title="Имате подобен обект?" text="Изпратете местоположение и кратко описание на работата, за да уточним каква техника или транспорт са необходими." />
+  <CTASection image={project.image} title="Имате подобен обект?" text="Кажете къде е и какво трябва да се направи. Ще уточним техниката и ще ви дадем оферта." />
 </BaseLayout>
 
 <style>
